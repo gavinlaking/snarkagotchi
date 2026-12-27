@@ -1,0 +1,10 @@
+const assert = require('assert'), P = require('./src/pet.js');
+const all = eval(require('fs').readFileSync('src/snarks.js','utf8') + ';SNARKS');
+const t = Date.now(), s = {fed: t, seen: t, used: []};
+P.setApp(s, 'slack', t);
+const got = new Set(Array.from({length: 10}, () => P.pickSnark(s, all, 'judgy', t).text));
+assert.equal(got.size, 10);
+assert.equal(P.pickSnark(s, all, 'judgy', t).app, 'slack');
+assert.equal(P.currentApp(s, t + 21 * 60e3), 'general');
+assert.equal(P.moodFor({fed: t - 3 * 3600e3, seen: t}, t), 'hungry');
+console.log('tests pass');
