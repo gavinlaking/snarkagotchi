@@ -15,35 +15,60 @@ const FACES = {smug:['happy','smirk'],bored:['shut','flat'],judgy:['side','flat'
 let saved; try { saved = JSON.parse(localStorage.getItem('pet')); } catch {}
 const now = Date.now();
 const s = saved || {name: newName(), style: 'blob', fed: now, used: []};
-s.seen = now;
+if (!s.asleepAt) s.seen = now;
 const $ = id => document.getElementById(id);
 const save = () => { try { localStorage.setItem('pet', JSON.stringify(s)); } catch {} };
 
 function draw() {
-  const t = Date.now(), mood = moodFor(s, t), [e, m] = FACES[mood];
+  const t = Date.now(), asleep = !!s.asleepAt, mood = asleep ? 'sleepy' : moodFor(s, t), [e, m] = FACES[mood];
   $('name').textContent = s.name;
   $('pet').innerHTML = STYLES[s.style] + `<g fill="#2b2b33">${EYES[e]}${MOUTH[m]}</g>`;
-  $('mood').textContent = 'Feeling ' + mood;
+  $('mood').textContent = asleep ? 'Asleep. Zzz.' : 'Feeling ' + mood;
+  document.body.classList.toggle('asleep', asleep);
+  $('wake').hidden = !asleep;
+  $('feed').disabled = !canFeed(s, t);
+  $('feed').textContent = canFeed(s, t) ? 'Feed' : `Feed (${Math.ceil((s.feedBanUntil - t) / 60e3)} min)`;
+  const n = k => (s.today && s.day === new Date(t).toDateString() && s.today[k]) || 0;
+  $('tally').textContent = `Today: ${n('feed')} feeds, ${n('pat')} pats, ${n('sleep')} naps`;
   for (const b of $('apps').children) b.classList.toggle('on', b.dataset.app === currentApp(s, t));
   save();
 }
+let spokeAt = Date.now();
+function say(text) { spokeAt = Date.now(); $('bubble').textContent = text; draw(); }
+const any = list => list[Math.floor(Math.random() * list.length)];
 function speak() {
+  if (s.asleepAt) return;
   const t = Date.now();
-  $('bubble').textContent = pickSnark(s, SNARKS, moodFor(s, t), t).text;
-  draw();
+  say(t < s.clingyUntil ? any(EXTRA.clingy) : pickSnark(s, SNARKS, moodFor(s, t), t).text);
 }
-function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; speak(); }
+function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; }
+// Every button goes through here, so every press is counted.
+function press(button, id, action) {
+  button.onclick = () => { count(s, id, Date.now()); action(); draw(); };
+}
 
 for (const [id, label] of Object.entries(APPS)) {
   const b = document.createElement('button');
   b.textContent = label; b.dataset.app = id;
-  b.onclick = () => { s.seen = Date.now(); setApp(s, id, s.seen); speak(); };
+  press(b, id, () => { s.seen = Date.now(); setApp(s, id, s.seen); speak(); });
   $('apps').append(b);
 }
-$('feed').onclick = () => { s.fed = Date.now(); touch('delighted'); };
-$('pat').onclick = () => touch('proud');
-$('rename').onclick = () => { s.name = newName(); draw(); };
-$('restyle').onclick = () => { const k = Object.keys(STYLES); s.style = k[(k.indexOf(s.style) + 1) % k.length]; draw(); };
-setInterval(speak, 2 * 60e3);
-setInterval(draw, 15e3);
+press($('feed'), 'feed', () => {
+  const result = feed(s, Date.now());
+  if (result === 'refused') return;
+  touch('delighted');
+  if (result === 'banned') say(any(EXTRA.banned)); else speak();
+});
+press($('pat'), 'pat', () => {
+  const tooMuch = pat(s, Date.now());
+  touch(tooMuch ? 'alarmed' : 'proud');
+  speak();
+});
+press($('sleep'), 'sleep', () => sleep(s, Date.now()));
+press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke)); });
+press($('rename'), 'rename', () => { s.name = newName(); });
+press($('restyle'), 'restyle', () => { const k = Object.keys(STYLES); s.style = k[(k.indexOf(s.style) + 1) % k.length]; });
+setInterval(() => {
+  if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();
+}, 5e3);
 draw();

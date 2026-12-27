@@ -1,5 +1,7 @@
 // Pure logic: no DOM, so it is easy to test.
 const APP_HOLD = 20 * 60e3;
+const PAT_LIMIT = 5, PAT_WINDOW = 10 * 60e3, CLINGY_FOR = 10 * 60e3;
+const FEED_LIMIT = 3, FEED_WINDOW = 30 * 60e3, FEED_BAN = 30 * 60e3;
 function newName(r = Math.random) {
   const a = ['Bis','Mor','Pob','Nib','Wob','Fen','Gub','Tat','Mip','Sco'], b = ['cuit','ris','bin','bles','ble','wick','bins','ty','kin','ne'];
   const t = ['', '', ' the Unimpressed', ' the Peckish', ' of Stockport', ' Esq.'];
@@ -29,4 +31,42 @@ function pickSnark(s, all, mood, now, r = Math.random) {
   s.used.push(snark.text);
   return snark;
 }
-if (typeof module !== 'undefined') module.exports = { newName, moodFor, setApp, currentApp, pickSnark };
+// Counts every press, all time and for today.
+function count(s, button, now) {
+  const day = new Date(now).toDateString();
+  if (s.day !== day) { s.day = day; s.today = {}; }
+  s.total = s.total || {};
+  s.today[button] = (s.today[button] || 0) + 1;
+  s.total[button] = (s.total[button] || 0) + 1;
+}
+const within = (list, now, span) => [...(list || []), now].filter(t => now - t < span);
+// Returns true when this pat tips over into too much.
+function pat(s, now) {
+  s.pats = within(s.pats, now, PAT_WINDOW);
+  if (s.pats.length < PAT_LIMIT) return false;
+  s.clingyUntil = now + CLINGY_FOR;
+  return true;
+}
+const canFeed = (s, now) => !(now < s.feedBanUntil);
+// Returns 'refused', 'banned' (this meal started a ban) or 'fed'.
+function feed(s, now) {
+  if (!canFeed(s, now)) return 'refused';
+  s.fed = now;
+  s.feeds = within(s.feeds, now, FEED_WINDOW);
+  if (s.feeds.length < FEED_LIMIT) return 'fed';
+  s.feedBanUntil = now + FEED_BAN;
+  s.feeds = [];
+  return 'banned';
+}
+const snarkEvery = (s, now) => now < s.clingyUntil ? 30e3 : 2 * 60e3;
+function sleep(s, now) { s.asleepAt = now; }
+// Time stands still while asleep, so every timer moves on by the length of the nap.
+function wake(s, now) {
+  if (!s.asleepAt) return;
+  const nap = now - s.asleepAt, later = t => t + nap;
+  for (const k of ['fed', 'seen', 'appAt', 'clingyUntil', 'feedBanUntil']) if (s[k]) s[k] = later(s[k]);
+  for (const k of ['pats', 'feeds']) if (s[k]) s[k] = s[k].map(later);
+  delete s.flash;
+  delete s.asleepAt;
+}
+if (typeof module !== 'undefined') module.exports = { newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
