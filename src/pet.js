@@ -21,6 +21,14 @@ function moodFor(s, now) {
 }
 // The one seam for context: buttons call this now, real detection can later.
 function setApp(s, app, now) { s.app = app; s.appAt = now; }
+const settleRange = s => s.settle || {min: SETTLE_MIN, max: SETTLE_MAX};
+// Takes seconds as typed. Keeps them sensible: 1 to 600, shortest first.
+function setSettle(s, min, max) {
+  const now = settleRange(s);
+  const clean = (v, old) => Number(v) > 0 ? Math.min(600, Math.max(1, Number(v))) * 1e3 : old;
+  const a = clean(min, now.min), b = clean(max, now.max);
+  s.settle = {min: Math.min(a, b), max: Math.max(a, b)};
+}
 // Feeds in what detection saw. A button press wins until the focused app changes.
 function observe(s, seen, now, r = Math.random) {
   if (!seen) return;
@@ -28,7 +36,8 @@ function observe(s, seen, now, r = Math.random) {
     s.detected = seen;
     setApp(s, seen, now);
     // A new switch restarts the wait, so flicking between apps stays quiet.
-    s.dueAt = now + SETTLE_MIN + r() * (SETTLE_MAX - SETTLE_MIN);
+    const {min, max} = settleRange(s);
+    s.dueAt = now + min + r() * (max - min);
   } else if (s.app === seen) s.appAt = now;
 }
 // True once, when you have stayed put long enough after a switch.
@@ -94,4 +103,4 @@ function wake(s, now) {
   delete s.flash;
   delete s.asleepAt;
 }
-if (typeof module !== 'undefined') module.exports = { observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

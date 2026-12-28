@@ -97,13 +97,16 @@ async function look() {
   const line = await invoke('debug_window', {titles: $('titles').checked}).catch(() => null);
   if (line && !seenLines.has(line)) { seenLines.add(line); showLog(); }
 }
+const showSettle = () => { const {min, max} = settleRange(s); $('settleMin').value = min / 1e3; $('settleMax').value = max / 1e3; };
+for (const id of ['settleMin', 'settleMax']) $(id).onchange = () => { setSettle(s, $('settleMin').value, $('settleMax').value); showSettle(); save(); };
+showSettle();
 // Kept in memory only: closing the app forgets it.
 const seenLines = new Set();
 const showLog = () => { $('log').value = [...seenLines].join('\n'); };
 press($('copy'), 'copy', () => { $('log').select(); document.execCommand('copy'); });
 press($('clear'), 'clear', () => { seenLines.clear(); showLog(); });
 if (!invoke) $('log').placeholder = 'Only works in the desktop app.';
-setInterval(look, 5e3);
+setInterval(look, 2e3);
 speak();
 setInterval(() => {
   if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();

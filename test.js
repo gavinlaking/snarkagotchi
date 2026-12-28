@@ -41,3 +41,9 @@ assert.equal(P.settled(w, t + 19e3), true);
 assert.equal(P.settled(w, t + 30e3), false);
 P.observe(w, 'github', t + 40e3); assert.equal(w.dueAt, undefined);
 console.log('switching tests pass');
+
+const d = {used: []};
+P.setSettle(d, '30', '5'); assert.deepEqual(d.settle, {min: 5e3, max: 30e3});
+P.setSettle(d, '', '9999'); assert.deepEqual(d.settle, {min: 5e3, max: 600e3});
+P.setSettle(d, 2, 2); P.observe(d, 'slack', t); assert.equal(d.dueAt, t + 2e3);
+console.log('settings tests pass');
