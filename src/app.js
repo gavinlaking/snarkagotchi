@@ -1,4 +1,4 @@
-const APPS = {firefox:'Firefox',chrome:'Chrome',terminal:'Terminal',outlook:'Outlook',slack:'Slack',teams:'Teams',heroku_ci:'Heroku CI',github:'GitHub',clickup:'ClickUp',general:'Something else'};
+const APPS = {firefox:'Firefox',chrome:'Chrome',terminal:'Terminal',outlook:'Outlook',slack:'Slack',teams:'Teams',heroku_ci:'Heroku CI',github:'GitHub',clickup:'ClickUp',brave:'Brave',editor:'Editor',claude:'Claude',localhost:'Localhost',tinkering:'Tinkering',general:'Something else'};
 const STYLES = {
   blob: '<path d="M20 100Q5 30 60 25T100 100Z" fill="#8fd3b6"/>',
   cat: '<path d="M25 50L28 12L50 32H70L92 12L95 50Q112 105 60 105T25 50Z" fill="#f4b266"/>',

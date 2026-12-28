@@ -498,5 +498,155 @@ const SNARKS=[
   "app": "general",
   "emotion": "judgy",
   "text": "Sit up straight. One of us has to."
+ },
+ {
+  "app": "editor",
+  "emotion": "judgy",
+  "text": "That variable is called 'data2'. Shame."
+ },
+ {
+  "app": "editor",
+  "emotion": "proud",
+  "text": "Look at you, writing actual code."
+ },
+ {
+  "app": "editor",
+  "emotion": "suspicious",
+  "text": "You've been staring at one line for ages."
+ },
+ {
+  "app": "editor",
+  "emotion": "smug",
+  "text": "Zero bugs in my code. I have no code."
+ },
+ {
+  "app": "editor",
+  "emotion": "dramatic",
+  "text": "A missing bracket. All is lost."
+ },
+ {
+  "app": "editor",
+  "emotion": "bored",
+  "text": "Renaming things again?"
+ },
+ {
+  "app": "brave",
+  "emotion": "smug",
+  "text": "Brave. The browser, not you."
+ },
+ {
+  "app": "brave",
+  "emotion": "suspicious",
+  "text": "Shields up? What are you hiding from?"
+ },
+ {
+  "app": "brave",
+  "emotion": "judgy",
+  "text": "A third browser. Commitment issues?"
+ },
+ {
+  "app": "brave",
+  "emotion": "bored",
+  "text": "Blocking adverts and doing what, exactly?"
+ },
+ {
+  "app": "brave",
+  "emotion": "proud",
+  "text": "So private. So mysterious. Still tabs."
+ },
+ {
+  "app": "brave",
+  "emotion": "delighted",
+  "text": "A lion! Can I keep it?"
+ },
+ {
+  "app": "claude",
+  "emotion": "sulky",
+  "text": "Asking the other AI again, are we?"
+ },
+ {
+  "app": "claude",
+  "emotion": "needy",
+  "text": "I'm funny too. Ask me something."
+ },
+ {
+  "app": "claude",
+  "emotion": "suspicious",
+  "text": "Were you talking about me in there?"
+ },
+ {
+  "app": "claude",
+  "emotion": "judgy",
+  "text": "You said please to it. Never to me."
+ },
+ {
+  "app": "claude",
+  "emotion": "dramatic",
+  "text": "Replaced, by something with no face."
+ },
+ {
+  "app": "claude",
+  "emotion": "smug",
+  "text": "It writes essays. I have cheekbones."
+ },
+ {
+  "app": "localhost",
+  "emotion": "smug",
+  "text": "Works on your machine. Of course it does."
+ },
+ {
+  "app": "localhost",
+  "emotion": "alarmed",
+  "text": "Not Found. Much like your plan."
+ },
+ {
+  "app": "localhost",
+  "emotion": "suspicious",
+  "text": "Reading logs, or just watching them scroll?"
+ },
+ {
+  "app": "localhost",
+  "emotion": "proud",
+  "text": "Self-hosted. Very grown up."
+ },
+ {
+  "app": "localhost",
+  "emotion": "bored",
+  "text": "Refresh. Refresh. Riveting."
+ },
+ {
+  "app": "localhost",
+  "emotion": "dramatic",
+  "text": "A container has fallen. Again."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "judgy",
+  "text": "Fiddling with settings is not work."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "bored",
+  "text": "Installing things you'll forget about."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "proud",
+  "text": "Backups! A responsible adult."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "suspicious",
+  "text": "What needed a calculator? Be honest."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "delighted",
+  "text": "New package! Is it a toy?"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "smug",
+  "text": "I need no updates. Already perfect."
  }
 ];

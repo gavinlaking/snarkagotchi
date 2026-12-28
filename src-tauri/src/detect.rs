@@ -57,9 +57,17 @@ fn classify(class: &str, title: &str) -> Option<&'static str> {
     if is(&["ghostty", "gnome-terminal", "org.gnome.terminal", "org.gnome.console", "ptyxis", "kitty", "alacritty", "konsole"]) {
         return Some("terminal");
     }
+    if is(&["dev.zed", "code-oss", "vscodium", "jetbrains"]) {
+        return Some("editor");
+    }
+    if is(&["vorta", "cachyos", "org.gnome.settings", "org.gnome.calculator"]) {
+        return Some("tinkering");
+    }
     let browser = if is(&["firefox"]) {
         Some("firefox")
-    } else if is(&["chrome", "chromium", "brave"]) {
+    } else if is(&["brave"]) {
+        Some("brave")
+    } else if is(&["chrome", "chromium"]) {
         Some("chrome")
     } else {
         None
@@ -68,7 +76,9 @@ fn classify(class: &str, title: &str) -> Option<&'static str> {
     let text = if browser.is_some() { &title } else { &class };
     for (needle, id) in [
         ("clickup", "clickup"), ("heroku", "heroku_ci"), ("github", "github"),
+        ("· pull request #", "github"), ("· issue #", "github"),
         ("outlook", "outlook"), ("microsoft teams", "teams"), ("teams-for-linux", "teams"), ("slack", "slack"),
+        (" - claude", "claude"), ("localhost", "localhost"), ("0.0.0.0", "localhost"), (" - dozzle", "localhost"),
     ] {
         if text.contains(needle) {
             return Some(id);
@@ -90,6 +100,12 @@ mod tests {
         assert_eq!(classify("Slack", ""), Some("slack"));
         assert_eq!(classify("org.gnome.Nautilus", "github"), Some("general"));
         assert_eq!(classify("snarkagotchi", ""), None);
+        assert_eq!(classify("chromium", "Fix specs by someone · Pull Request #12 · org/repo - Chromium"), Some("github"));
+        assert_eq!(classify("dev.zed.Zed", "a project"), Some("editor"));
+        assert_eq!(classify("brave-browser", "localhost - Brave"), Some("localhost"));
+        assert_eq!(classify("brave-browser", "News - Brave"), Some("brave"));
+        assert_eq!(classify("firefox", "A plan - Claude — Mozilla Firefox"), Some("claude"));
+        assert_eq!(classify("org.gnome.Settings", "Settings"), Some("tinkering"));
     }
 
     #[test]

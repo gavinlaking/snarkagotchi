@@ -1,4 +1,4 @@
 {"$schema":"https://schema.tauri.app/config/2","productName":"Snarkagotchi","version":"0.1.0","identifier":"dev.gav.snarkagotchi",
  "build":{"frontendDist":"../src"},
- "app":{"withGlobalTauri":true,"windows":[{"title":"Snarkagotchi","width":340,"height":660}],"security":{"csp":"default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'"}},
+ "app":{"withGlobalTauri":true,"windows":[{"title":"Snarkagotchi","width":340,"height":730}],"security":{"csp":"default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'"}},
  "bundle":{"active":false,"icon":["icons/icon.png"]}}
