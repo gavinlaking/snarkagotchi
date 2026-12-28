@@ -13,6 +13,10 @@ The first build takes some minutes.
 
 Install the GNOME extension Window Calls. Without it, use the app buttons.
 
+## Debug list
+
+Open **Debug: window list** and tick **Record**. The blindfold and sleep stop the recording.
+
 ## Test
 
 `node test.js`

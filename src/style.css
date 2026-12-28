@@ -6,3 +6,5 @@ button{font:inherit;font-size:.85rem;border:1px solid #2b2b33;border-radius:8px;
 #care,#apps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button.on{background:#2b2b33;color:#fff}
 [hidden]{display:none!important}button:disabled{opacity:.45;cursor:not-allowed}
 .asleep #bubble,.asleep .hint,.asleep #apps,.asleep #rename,.asleep #restyle,.asleep #feed,.asleep #pat,.asleep #sleep,.asleep #blindfold{display:none}
+#debug{font-size:.85rem;margin-top:8px}textarea{width:100%;box-sizing:border-box;font:.75rem monospace;white-space:pre}
+.asleep #debug{display:none}

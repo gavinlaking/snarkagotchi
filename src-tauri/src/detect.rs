@@ -1,8 +1,30 @@
-//! Works out which app has focus. Window titles are read here and never leave this module.
+//! Works out which app has focus. Window titles stay in this module, unless the
+//! debug panel is recording with "Include titles" ticked.
 use std::process::Command;
 
 /// Returns an app ID, or None to keep the previous one (no extension, or the pet has focus).
 pub fn focused_app() -> Option<String> {
+    let (class, title) = focused_window()?;
+    classify(&class, &title).map(String::from)
+}
+
+/// One line for the debug list: class, matched ID and, only if asked for, the title.
+pub fn debug_line(titles: bool) -> Option<String> {
+    let (class, title) = focused_window()?;
+    line(&class, &title, titles)
+}
+
+fn line(class: &str, title: &str, titles: bool) -> Option<String> {
+    let id = classify(class, title)?;
+    let mut out = format!("{class} -> {id}");
+    if titles {
+        let clean: String = title.chars().filter(|c| !c.is_control()).take(120).collect();
+        out.push_str(&format!(" | {clean}"));
+    }
+    Some(out)
+}
+
+fn focused_window() -> Option<(String, String)> {
     let out = Command::new("busctl")
         .args([
             "--user", "--json=short", "call", "org.gnome.Shell",
@@ -14,14 +36,15 @@ pub fn focused_app() -> Option<String> {
     if !out.status.success() {
         return None;
     }
-    parse(&String::from_utf8_lossy(&out.stdout)).map(String::from)
+    parse(&String::from_utf8_lossy(&out.stdout))
 }
 
-fn parse(reply: &str) -> Option<&'static str> {
+fn parse(reply: &str) -> Option<(String, String)> {
     let reply: serde_json::Value = serde_json::from_str(reply).ok()?;
     let windows: Vec<serde_json::Value> = serde_json::from_str(reply["data"][0].as_str()?).ok()?;
     let w = windows.iter().find(|w| w["focus"] == true)?;
-    classify(w["wm_class"].as_str().unwrap_or(""), w["title"].as_str().unwrap_or(""))
+    let text = |key: &str| w[key].as_str().unwrap_or("").to_string();
+    Some((text("wm_class"), text("title")))
 }
 
 fn classify(class: &str, title: &str) -> Option<&'static str> {
@@ -70,9 +93,15 @@ mod tests {
     }
 
     #[test]
+    fn leaves_titles_out_unless_asked() {
+        assert_eq!(line("firefox", "Secret", false).unwrap(), "firefox -> firefox");
+        assert_eq!(line("firefox", "Secret", true).unwrap(), "firefox -> firefox | Secret");
+    }
+
+    #[test]
     fn reads_the_focused_window() {
         let reply = r#"{"type":"s","data":["[{\"wm_class\":\"firefox\",\"focus\":false},{\"wm_class\":\"com.mitchellh.ghostty\",\"focus\":true}]"]}"#;
-        assert_eq!(parse(reply), Some("terminal"));
+        assert_eq!(parse(reply), Some(("com.mitchellh.ghostty".into(), String::new())));
         assert_eq!(parse("nonsense"), None);
     }
 }

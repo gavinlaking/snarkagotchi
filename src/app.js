@@ -83,7 +83,16 @@ async function look() {
   if (s.blindfold || s.asleepAt) return;
   observe(s, seen, Date.now());
   draw();
+  if (!$('record').checked) return;
+  const line = await invoke('debug_window', {titles: $('titles').checked}).catch(() => null);
+  if (line && !seenLines.has(line)) { seenLines.add(line); showLog(); }
 }
+// Kept in memory only: closing the app forgets it.
+const seenLines = new Set();
+const showLog = () => { $('log').value = [...seenLines].join('\n'); };
+press($('copy'), 'copy', () => { $('log').select(); document.execCommand('copy'); });
+press($('clear'), 'clear', () => { seenLines.clear(); showLog(); });
+if (!invoke) $('log').placeholder = 'Only works in the desktop app.';
 setInterval(look, 5e3);
 setInterval(() => {
   if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();
