@@ -1,21 +1,30 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Snarkagotchi</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><h1 id="name"></h1><button id="rename">New name</button><button id="restyle">New look</button></header>
-<p id="bubble">Hello. I have opinions.</p>
-<svg id="pet" viewBox="0 0 120 120" role="img"></svg>
-<p id="mood"></p>
-<div id="care"><button id="feed">Feed</button><button id="pat">Pat</button><button id="sleep">Sleep</button><button id="wake" hidden>Wake</button></div>
-<p class="hint">Show me what you're doing:</p>
-<div id="apps"></div>
-<p><button id="blindfold">Blindfold</button></p>
-<p id="tally" class="hint"></p>
+<header><h1 id="name"></h1><button id="rename" title="New name" aria-label="New name">⟳</button></header>
+<main class="shell">
+  <div class="screen">
+    <p id="bubble">Hello. I have opinions.</p>
+    <svg id="pet" viewBox="0 0 120 120" role="img" aria-label="Your pet"></svg>
+    <p id="mood"></p>
+    <div class="meters"><label>Tummy<meter id="tummy" min="0" max="1" low="0.25" high="0.5" optimum="1"></meter></label>
+      <label>Attention<meter id="attention" min="0" max="1" low="0.25" high="0.5" optimum="1"></meter></label></div>
+  </div>
+  <div id="care"><button id="feed">Feed</button><button id="pat">Pat</button><button id="sleep">Sleep</button><button id="wake" hidden>Wake</button></div>
+</main>
+<div id="picker"></div>
+<section class="context">
+  <p class="hint">What are you up to?</p>
+  <div id="apps"></div>
+  <p id="tally" class="hint"></p>
+  <button id="blindfold">Blindfold</button>
+</section>
 <details id="debug">
 <summary>Debug: window list</summary>
 <label><input type="checkbox" id="record"> Record</label>
 <label><input type="checkbox" id="titles"> Include titles</label>
 <textarea id="log" rows="10" readonly></textarea>
-<button id="copy">Copy</button><button id="clear">Clear</button>
+<button id="copy">Copy</button> <button id="clear">Clear</button>
 </details>
-<script src="snarks.js"></script><script src="extra.js"></script><script src="pet.js"></script><script src="app.js"></script>
+<script src="snarks.js"></script><script src="extra.js"></script><script src="characters.js"></script><script src="pet.js"></script><script src="app.js"></script>
 </body></html>

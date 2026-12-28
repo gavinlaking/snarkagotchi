@@ -1,10 +1,31 @@
-body{font-family:system-ui,sans-serif;text-align:center;margin:0;padding:12px;background:#fdf6ec;color:#2b2b33}
-header{display:flex;gap:6px;justify-content:center;align-items:center}h1{font-size:1.2rem;margin:0 auto 0 0}
-#bubble{background:#fff;border:2px solid #2b2b33;border-radius:14px;padding:10px;min-height:3em;display:flex;align-items:center;justify-content:center}
-#pet{width:180px;height:180px}#mood,.hint{font-size:.85rem;opacity:.7}
-button{font:inherit;font-size:.85rem;border:1px solid #2b2b33;border-radius:8px;background:#fff;padding:4px 10px;cursor:pointer}
-#care,#apps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button.on{background:#2b2b33;color:#fff}
-[hidden]{display:none!important}button:disabled{opacity:.45;cursor:not-allowed}
-.asleep #bubble,.asleep .hint,.asleep #apps,.asleep #rename,.asleep #restyle,.asleep #feed,.asleep #pat,.asleep #sleep,.asleep #blindfold{display:none}
-#debug{font-size:.85rem;margin-top:8px}textarea{width:100%;box-sizing:border-box;font:.75rem monospace;white-space:pre}
-.asleep #debug{display:none}
+:root{--ink:#2b2b33;--pink:#ff6fa5;--text:#f4f1ff;--muted:#a9a3c9;--panel:#2e2a4a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:14px 18px;font-family:'Nunito','Cantarell',system-ui,sans-serif;text-align:center;color:var(--text);
+  background:radial-gradient(circle at 50% 0,#4a3f7a,#1c1930 70%) fixed}
+header{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0;letter-spacing:.02em}
+button{font:inherit;font-size:.82rem;font-weight:700;color:var(--text);background:var(--panel);border:0;border-radius:999px;padding:6px 12px;cursor:pointer;
+  box-shadow:0 3px 0 #17142a;transition:transform .08s,filter .15s}
+button:hover{filter:brightness(1.25)}button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #ffd166}button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--pink);color:#fff}
+.shell{background:linear-gradient(160deg,#ff9ac1,#ff6fa5 45%,#d94f8c);border-radius:46% 46% 42% 42%/22% 22% 16% 16%;padding:28px 18px 20px;
+  box-shadow:inset 0 4px 10px #ffffff70,inset 0 -8px 14px #0003,0 12px 24px #0006}
+.screen{background:linear-gradient(#e9fbe9,#c9ecd8);color:var(--ink);border:6px solid #3a2745;border-radius:28px;padding:12px;transition:background .5s}
+#bubble{position:relative;margin:0 0 10px;min-height:3.6em;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:16px;
+  padding:8px 12px;font-weight:700;box-shadow:0 3px 0 #0002}
+#bubble::after{content:'';position:absolute;bottom:-9px;left:calc(50% - 9px);border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+#pet{width:160px;height:160px;transform-origin:50% 90%;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 3px #0003)}
+@keyframes bob{50%{transform:translateY(-5px) scale(1.02,.98)}}
+#mood{margin:2px 0 8px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.meters{display:flex;gap:12px}.meters label{flex:1;font-size:.7rem;font-weight:700}meter{display:block;width:100%;height:10px}
+#care{display:flex;justify-content:center;gap:10px;margin-top:14px}
+#care button{background:#fff4c9;color:var(--ink);box-shadow:0 4px 0 #a8336a;padding:9px 18px}#care button:active{box-shadow:none}
+#picker{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:16px 0 4px}
+#picker button{width:34px;height:34px;padding:3px;border-radius:12px}#picker svg{width:100%;height:100%}
+.hint{font-size:.75rem;color:var(--muted);margin:10px 0 6px}#apps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#apps button{font-size:.74rem;padding:4px 10px}
+#debug{font-size:.75rem;color:var(--muted);margin-top:12px}
+textarea{width:100%;margin:8px 0;font:.72rem monospace;white-space:pre;background:#14121f;color:var(--text);border:0;border-radius:8px;padding:8px}
+.asleep .screen{background:linear-gradient(#27305c,#161b38);color:#dfe4ff}.asleep #pet{animation-duration:5s}
+.asleep #bubble,.asleep .meters,.asleep .context,.asleep #picker,.asleep #debug,.asleep #rename,.asleep #feed,.asleep #pat,.asleep #sleep{display:none}
+@media (prefers-reduced-motion:reduce){#pet{animation:none}}

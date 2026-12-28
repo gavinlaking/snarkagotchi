@@ -1,9 +1,4 @@
 const APPS = {firefox:'Firefox',chrome:'Chrome',terminal:'Terminal',outlook:'Outlook',slack:'Slack',teams:'Teams',heroku_ci:'Heroku CI',github:'GitHub',clickup:'ClickUp',brave:'Brave',editor:'Editor',claude:'Claude',localhost:'Localhost',tinkering:'Tinkering',general:'Something else'};
-const STYLES = {
-  blob: '<path d="M20 100Q5 30 60 25T100 100Z" fill="#8fd3b6"/>',
-  cat: '<path d="M25 50L28 12L50 32H70L92 12L95 50Q112 105 60 105T25 50Z" fill="#f4b266"/>',
-  ghost: '<path d="M25 105V55Q25 18 60 18T95 55V105L83 94L71 105L60 94L48 105L37 94Z" fill="#c9c3f2"/>'
-};
 const dot = (x, r) => `<circle cx="${x}" cy="58" r="${r}"/>`, line = d => `<path d="${d}" fill="none" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>`;
 const EYES = {open: dot(46,5)+dot(74,5), wide: dot(46,8)+dot(74,8), shut: line('M39 58h14M67 58h14'),
   happy: line('M39 60q7-9 14 0M67 60q7-9 14 0'), side: dot(50,4)+dot(78,4)+line('M39 50h14M67 50h14')};
@@ -23,6 +18,11 @@ function draw() {
   const t = Date.now(), asleep = !!s.asleepAt, mood = asleep ? 'sleepy' : moodFor(s, t), [e, m] = FACES[mood];
   $('name').textContent = s.name;
   $('pet').innerHTML = STYLES[s.style] + `<g fill="#2b2b33">${EYES[e]}${MOUTH[m]}</g>`;
+  for (const b of $('picker').children) b.classList.toggle('on', b.dataset.style === s.style);
+  // While asleep, the meters stay where they were.
+  const left = (since, mins) => Math.max(0, 1 - ((s.asleepAt || t) - since) / (mins * 60e3));
+  $('tummy').value = left(s.fed, 120);
+  $('attention').value = left(s.seen, 60);
   $('mood').textContent = asleep ? 'Asleep. Zzz.' : 'Feeling ' + mood;
   document.body.classList.toggle('asleep', asleep);
   $('wake').hidden = !asleep;
@@ -69,7 +69,13 @@ press($('pat'), 'pat', () => {
 press($('sleep'), 'sleep', () => sleep(s, Date.now()));
 press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke)); });
 press($('rename'), 'rename', () => { s.name = newName(); });
-press($('restyle'), 'restyle', () => { const k = Object.keys(STYLES); s.style = k[(k.indexOf(s.style) + 1) % k.length]; });
+for (const [id, body] of Object.entries(STYLES)) {
+  const b = document.createElement('button');
+  b.title = id; b.dataset.style = id; b.setAttribute('aria-label', id);
+  b.innerHTML = `<svg viewBox="0 0 120 120">${body}</svg>`;
+  press(b, 'restyle', () => { s.style = id; });
+  $('picker').append(b);
+}
 press($('blindfold'), 'blindfold', () => {
   s.blindfold = !s.blindfold;
   delete s.detected;
