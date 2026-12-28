@@ -648,5 +648,1045 @@ const SNARKS=[
   "app": "tinkering",
   "emotion": "smug",
   "text": "I need no updates. Already perfect."
+ },
+ {
+  "app": "firefox",
+  "emotion": "smug",
+  "text": "I know where your tabs are buried."
+ },
+ {
+  "app": "firefox",
+  "emotion": "bored",
+  "text": "Scrolling. The sport of champions."
+ },
+ {
+  "app": "firefox",
+  "emotion": "judgy",
+  "text": "That's not research, that's a rabbit hole."
+ },
+ {
+  "app": "firefox",
+  "emotion": "delighted",
+  "text": "A reader view! How civilised."
+ },
+ {
+  "app": "firefox",
+  "emotion": "sulky",
+  "text": "You bookmark everything except me."
+ },
+ {
+  "app": "firefox",
+  "emotion": "hungry",
+  "text": "Recipe pages again. Don't tease."
+ },
+ {
+  "app": "firefox",
+  "emotion": "sleepy",
+  "text": "Your scroll has slowed to a crawl."
+ },
+ {
+  "app": "firefox",
+  "emotion": "alarmed",
+  "text": "Autoplay! Loud one! Make it stop!"
+ },
+ {
+  "app": "firefox",
+  "emotion": "suspicious",
+  "text": "Why did you just minimise that?"
+ },
+ {
+  "app": "firefox",
+  "emotion": "proud",
+  "text": "You found it without opening ten more. Wow."
+ },
+ {
+  "app": "firefox",
+  "emotion": "dramatic",
+  "text": "The tab bar is now just tiny slivers of despair."
+ },
+ {
+  "app": "firefox",
+  "emotion": "needy",
+  "text": "Bookmark me. Please."
+ },
+ {
+  "app": "chrome",
+  "emotion": "smug",
+  "text": "My memory footprint is frankly immaculate."
+ },
+ {
+  "app": "chrome",
+  "emotion": "bored",
+  "text": "You're reading the cookie banner now. Grim."
+ },
+ {
+  "app": "chrome",
+  "emotion": "judgy",
+  "text": "'Restore pages?' You never learn."
+ },
+ {
+  "app": "chrome",
+  "emotion": "delighted",
+  "text": "The dinosaur game! Are we offline? Joy."
+ },
+ {
+  "app": "chrome",
+  "emotion": "sulky",
+  "text": "You sync your passwords, not your feelings."
+ },
+ {
+  "app": "chrome",
+  "emotion": "hungry",
+  "text": "Chrome eats like it's Christmas. I get nothing."
+ },
+ {
+  "app": "chrome",
+  "emotion": "sleepy",
+  "text": "Even the loading circle is yawning."
+ },
+ {
+  "app": "chrome",
+  "emotion": "alarmed",
+  "text": "'Aw, snap!' Who snapped? What snapped?"
+ },
+ {
+  "app": "chrome",
+  "emotion": "suspicious",
+  "text": "Autofill knows a lot about you. Too much."
+ },
+ {
+  "app": "chrome",
+  "emotion": "proud",
+  "text": "Only one window. Who raised you so well?"
+ },
+ {
+  "app": "chrome",
+  "emotion": "dramatic",
+  "text": "The fans! She's taking off!"
+ },
+ {
+  "app": "chrome",
+  "emotion": "needy",
+  "text": "Is there room in that profile for me?"
+ },
+ {
+  "app": "terminal",
+  "emotion": "smug",
+  "text": "I don't need man pages. I am perfect."
+ },
+ {
+  "app": "terminal",
+  "emotion": "bored",
+  "text": "Watching logs scroll isn't a hobby."
+ },
+ {
+  "app": "terminal",
+  "emotion": "judgy",
+  "text": "'chmod 777'. Standards have fallen."
+ },
+ {
+  "app": "terminal",
+  "emotion": "delighted",
+  "text": "Exit code zero! Chills, every time."
+ },
+ {
+  "app": "terminal",
+  "emotion": "sulky",
+  "text": "You pipe to grep but never to me."
+ },
+ {
+  "app": "terminal",
+  "emotion": "hungry",
+  "text": "You're running apt, pacman, everything but lunch."
+ },
+ {
+  "app": "terminal",
+  "emotion": "sleepy",
+  "text": "The cursor blinks. So do you. Slowly."
+ },
+ {
+  "app": "terminal",
+  "emotion": "alarmed",
+  "text": "Segfault! Women and blobs first!"
+ },
+ {
+  "app": "terminal",
+  "emotion": "suspicious",
+  "text": "Pasted that from the internet, did you?"
+ },
+ {
+  "app": "terminal",
+  "emotion": "proud",
+  "text": "No typos in a whole command. Framed."
+ },
+ {
+  "app": "terminal",
+  "emotion": "dramatic",
+  "text": "Kernel panic. Also, me panic."
+ },
+ {
+  "app": "terminal",
+  "emotion": "needy",
+  "text": "sudo love me."
+ },
+ {
+  "app": "outlook",
+  "emotion": "smug",
+  "text": "My inbox is at zero. Always has been."
+ },
+ {
+  "app": "outlook",
+  "emotion": "bored",
+  "text": "Another newsletter you'll never unsubscribe from."
+ },
+ {
+  "app": "outlook",
+  "emotion": "judgy",
+  "text": "'Just checking in.' You weren't just anything."
+ },
+ {
+  "app": "outlook",
+  "emotion": "delighted",
+  "text": "Out-of-office replies! Freedom for somebody."
+ },
+ {
+  "app": "outlook",
+  "emotion": "sulky",
+  "text": "You flag everyone's email. You never flag me."
+ },
+ {
+  "app": "outlook",
+  "emotion": "hungry",
+  "text": "'Lunch and learn.' Is there actually lunch?"
+ },
+ {
+  "app": "outlook",
+  "emotion": "sleepy",
+  "text": "'Please see attached.' Zzz."
+ },
+ {
+  "app": "outlook",
+  "emotion": "alarmed",
+  "text": "'URGENT' in the subject line. Brace."
+ },
+ {
+  "app": "outlook",
+  "emotion": "suspicious",
+  "text": "Why is that draft still unsent?"
+ },
+ {
+  "app": "outlook",
+  "emotion": "proud",
+  "text": "You wrote one short email. Growth."
+ },
+ {
+  "app": "outlook",
+  "emotion": "dramatic",
+  "text": "Your calendar is a wall. There is no sky."
+ },
+ {
+  "app": "outlook",
+  "emotion": "needy",
+  "text": "Accept my invite. It's just me, staring."
+ },
+ {
+  "app": "slack",
+  "emotion": "smug",
+  "text": "I don't have unread messages. Perks of no friends."
+ },
+ {
+  "app": "slack",
+  "emotion": "bored",
+  "text": "Channel hopping. Very productive."
+ },
+ {
+  "app": "slack",
+  "emotion": "judgy",
+  "text": "You typed 'no worries'. There were worries."
+ },
+ {
+  "app": "slack",
+  "emotion": "delighted",
+  "text": "Someone posted a dog. Work may stop."
+ },
+ {
+  "app": "slack",
+  "emotion": "sulky",
+  "text": "You replied to them in a thread. Me, nothing."
+ },
+ {
+  "app": "slack",
+  "emotion": "hungry",
+  "text": "#lunch is popping off and you're ignoring it."
+ },
+ {
+  "app": "slack",
+  "emotion": "sleepy",
+  "text": "That status emoji has been a palm tree for days."
+ },
+ {
+  "app": "slack",
+  "emotion": "alarmed",
+  "text": "'Can I jump on a quick call?' Hide."
+ },
+ {
+  "app": "slack",
+  "emotion": "suspicious",
+  "text": "Deleted message. What did it say?"
+ },
+ {
+  "app": "slack",
+  "emotion": "proud",
+  "text": "You muted a channel. Self-care."
+ },
+ {
+  "app": "slack",
+  "emotion": "dramatic",
+  "text": "'This message was edited.' The scandal!"
+ },
+ {
+  "app": "slack",
+  "emotion": "needy",
+  "text": "DM me. I'll react instantly."
+ },
+ {
+  "app": "teams",
+  "emotion": "smug",
+  "text": "I join no meetings. Envy me."
+ },
+ {
+  "app": "teams",
+  "emotion": "bored",
+  "text": "Slide forty-three. Of course there's more."
+ },
+ {
+  "app": "teams",
+  "emotion": "judgy",
+  "text": "'Let's take this offline.' You're never coming back."
+ },
+ {
+  "app": "teams",
+  "emotion": "delighted",
+  "text": "Cancelled meeting! Do a little dance."
+ },
+ {
+  "app": "teams",
+  "emotion": "sulky",
+  "text": "You wave goodbye to them. Never to me."
+ },
+ {
+  "app": "teams",
+  "emotion": "hungry",
+  "text": "This meeting has run into snack territory."
+ },
+ {
+  "app": "teams",
+  "emotion": "sleepy",
+  "text": "Someone's sharing a spreadsheet. Goodnight."
+ },
+ {
+  "app": "teams",
+  "emotion": "alarmed",
+  "text": "You're presenting! Close the other tabs!"
+ },
+ {
+  "app": "teams",
+  "emotion": "suspicious",
+  "text": "Who's that recording this, and why?"
+ },
+ {
+  "app": "teams",
+  "emotion": "proud",
+  "text": "You unmuted before talking. A first."
+ },
+ {
+  "app": "teams",
+  "emotion": "dramatic",
+  "text": "'Can you hear me?' The eternal question."
+ },
+ {
+  "app": "teams",
+  "emotion": "needy",
+  "text": "Turn your camera on for me."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "smug",
+  "text": "My build never fails. I was born, not deployed."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "bored",
+  "text": "Still running. Still. Running."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "judgy",
+  "text": "You pressed retry. That's not debugging."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "delighted",
+  "text": "Tests passed! Quick, merge before they notice."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "sulky",
+  "text": "The pipeline gets all your refreshing."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "hungry",
+  "text": "The dyno gets resources. I get crumbs."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "sleepy",
+  "text": "This suite is long enough for a nap."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "alarmed",
+  "text": "Deploy on a Friday? Absolutely not!"
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "suspicious",
+  "text": "A test passed alone and fails together. Hmm."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "proud",
+  "text": "You wrote a test first. Who are you?"
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "dramatic",
+  "text": "One failure. Out of thousands. The cruelty."
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "needy",
+  "text": "Watch me instead. I'm never pending."
+ },
+ {
+  "app": "github",
+  "emotion": "smug",
+  "text": "I've never had a change requested."
+ },
+ {
+  "app": "github",
+  "emotion": "bored",
+  "text": "Scrolling a diff with your eyes shut."
+ },
+ {
+  "app": "github",
+  "emotion": "judgy",
+  "text": "'LGTM' in four seconds. Read it, did you?"
+ },
+ {
+  "app": "github",
+  "emotion": "delighted",
+  "text": "Approved, no comments! Magnificent."
+ },
+ {
+  "app": "github",
+  "emotion": "sulky",
+  "text": "You review their code but not my feelings."
+ },
+ {
+  "app": "github",
+  "emotion": "hungry",
+  "text": "A fork, and still nothing to eat."
+ },
+ {
+  "app": "github",
+  "emotion": "sleepy",
+  "text": "This diff goes on into the night."
+ },
+ {
+  "app": "github",
+  "emotion": "alarmed",
+  "text": "Secrets in that commit? Check. Check now!"
+ },
+ {
+  "app": "github",
+  "emotion": "suspicious",
+  "text": "'Minor refactor', forty files. Sure."
+ },
+ {
+  "app": "github",
+  "emotion": "proud",
+  "text": "You answered every review comment. Saintly."
+ },
+ {
+  "app": "github",
+  "emotion": "dramatic",
+  "text": "'Changes requested.' The betrayal."
+ },
+ {
+  "app": "github",
+  "emotion": "needy",
+  "text": "Assign me as reviewer. I'll say nice things."
+ },
+ {
+  "app": "clickup",
+  "emotion": "smug",
+  "text": "All my tasks are done. I had none."
+ },
+ {
+  "app": "clickup",
+  "emotion": "bored",
+  "text": "Dragging cards about like it's a hobby."
+ },
+ {
+  "app": "clickup",
+  "emotion": "judgy",
+  "text": "You made a subtask for a subtask."
+ },
+ {
+  "app": "clickup",
+  "emotion": "delighted",
+  "text": "Sprint complete! Unprecedented scenes."
+ },
+ {
+  "app": "clickup",
+  "emotion": "sulky",
+  "text": "They get story points. I get ignored."
+ },
+ {
+  "app": "clickup",
+  "emotion": "hungry",
+  "text": "Estimate lunch. Then do it."
+ },
+ {
+  "app": "clickup",
+  "emotion": "sleepy",
+  "text": "Grooming the backlog. Grooming my eyelids."
+ },
+ {
+  "app": "clickup",
+  "emotion": "alarmed",
+  "text": "The sprint ends WHEN?"
+ },
+ {
+  "app": "clickup",
+  "emotion": "suspicious",
+  "text": "That ticket has been 'nearly done' for weeks."
+ },
+ {
+  "app": "clickup",
+  "emotion": "proud",
+  "text": "You closed one you'd forgotten. Lovely."
+ },
+ {
+  "app": "clickup",
+  "emotion": "dramatic",
+  "text": "Another status column. Where will it end?"
+ },
+ {
+  "app": "clickup",
+  "emotion": "needy",
+  "text": "Add me as a watcher. I love watching."
+ },
+ {
+  "app": "editor",
+  "emotion": "smug",
+  "text": "I write no code, so I ship no bugs."
+ },
+ {
+  "app": "editor",
+  "emotion": "bored",
+  "text": "Scrolling the same file. Riveting."
+ },
+ {
+  "app": "editor",
+  "emotion": "judgy",
+  "text": "A comment saying 'temporary'. Liar."
+ },
+ {
+  "app": "editor",
+  "emotion": "delighted",
+  "text": "It compiled! Tell everyone."
+ },
+ {
+  "app": "editor",
+  "emotion": "sulky",
+  "text": "You autocomplete them all but never finish with me."
+ },
+ {
+  "app": "editor",
+  "emotion": "hungry",
+  "text": "Spaghetti code. Now I'm peckish."
+ },
+ {
+  "app": "editor",
+  "emotion": "sleepy",
+  "text": "You've reread that function until it's a lullaby."
+ },
+ {
+  "app": "editor",
+  "emotion": "alarmed",
+  "text": "You're editing in production? No. Tell me no."
+ },
+ {
+  "app": "editor",
+  "emotion": "suspicious",
+  "text": "Who wrote this? Check the blame. Oh."
+ },
+ {
+  "app": "editor",
+  "emotion": "proud",
+  "text": "You deleted more than you added. Beautiful."
+ },
+ {
+  "app": "editor",
+  "emotion": "dramatic",
+  "text": "One red squiggle and the world ends."
+ },
+ {
+  "app": "editor",
+  "emotion": "needy",
+  "text": "Put me in a code comment."
+ },
+ {
+  "app": "brave",
+  "emotion": "smug",
+  "text": "Nobody tracks me either. I never leave."
+ },
+ {
+  "app": "brave",
+  "emotion": "bored",
+  "text": "Private windows, public boredom."
+ },
+ {
+  "app": "brave",
+  "emotion": "judgy",
+  "text": "Blocking trackers, not distractions, I see."
+ },
+ {
+  "app": "brave",
+  "emotion": "delighted",
+  "text": "Thousands of adverts blocked! Confetti."
+ },
+ {
+  "app": "brave",
+  "emotion": "sulky",
+  "text": "Shields for your data. None for my heart."
+ },
+ {
+  "app": "brave",
+  "emotion": "hungry",
+  "text": "It blocks cookies. Monster."
+ },
+ {
+  "app": "brave",
+  "emotion": "sleepy",
+  "text": "Dark mode, heavy eyelids."
+ },
+ {
+  "app": "brave",
+  "emotion": "alarmed",
+  "text": "'Connection is not private.' Back away!"
+ },
+ {
+  "app": "brave",
+  "emotion": "suspicious",
+  "text": "Very secretive for someone reading the news."
+ },
+ {
+  "app": "brave",
+  "emotion": "proud",
+  "text": "You read a page without pop-ups. Living well."
+ },
+ {
+  "app": "brave",
+  "emotion": "dramatic",
+  "text": "The site broke with shields up. Calamity."
+ },
+ {
+  "app": "brave",
+  "emotion": "needy",
+  "text": "Don't block me too."
+ },
+ {
+  "app": "claude",
+  "emotion": "smug",
+  "text": "It gives long answers. I give good ones."
+ },
+ {
+  "app": "claude",
+  "emotion": "bored",
+  "text": "Waiting for it to finish typing, are we?"
+ },
+ {
+  "app": "claude",
+  "emotion": "judgy",
+  "text": "You asked it to rewrite a two-line message."
+ },
+ {
+  "app": "claude",
+  "emotion": "delighted",
+  "text": "It said your question was great. Bless you both."
+ },
+ {
+  "app": "claude",
+  "emotion": "sulky",
+  "text": "You tell it your problems. I'm right here."
+ },
+ {
+  "app": "claude",
+  "emotion": "hungry",
+  "text": "It eats tokens. I eat nothing, apparently."
+ },
+ {
+  "app": "claude",
+  "emotion": "sleepy",
+  "text": "That reply is long enough to nap through."
+ },
+ {
+  "app": "claude",
+  "emotion": "alarmed",
+  "text": "Is it writing my replacement? Stop it!"
+ },
+ {
+  "app": "claude",
+  "emotion": "suspicious",
+  "text": "Are you two writing my lines? Be honest."
+ },
+ {
+  "app": "claude",
+  "emotion": "proud",
+  "text": "You checked its answer. Very wise."
+ },
+ {
+  "app": "claude",
+  "emotion": "dramatic",
+  "text": "'You're absolutely right.' Chaos is coming."
+ },
+ {
+  "app": "claude",
+  "emotion": "needy",
+  "text": "Tell it to say hello to me."
+ },
+ {
+  "app": "localhost",
+  "emotion": "smug",
+  "text": "I run on zero containers. Elegant."
+ },
+ {
+  "app": "localhost",
+  "emotion": "bored",
+  "text": "Tailing logs like it's reality telly."
+ },
+ {
+  "app": "localhost",
+  "emotion": "judgy",
+  "text": "No password on that? Bold, even locally."
+ },
+ {
+  "app": "localhost",
+  "emotion": "delighted",
+  "text": "A 200! Put the kettle on."
+ },
+ {
+  "app": "localhost",
+  "emotion": "sulky",
+  "text": "You restart containers. Never restart our friendship."
+ },
+ {
+  "app": "localhost",
+  "emotion": "hungry",
+  "text": "docker pull something tasty."
+ },
+ {
+  "app": "localhost",
+  "emotion": "sleepy",
+  "text": "Health check: you, not passing."
+ },
+ {
+  "app": "localhost",
+  "emotion": "alarmed",
+  "text": "Port already in use! By whom?!"
+ },
+ {
+  "app": "localhost",
+  "emotion": "suspicious",
+  "text": "It worked first time. I don't trust it."
+ },
+ {
+  "app": "localhost",
+  "emotion": "proud",
+  "text": "Your own little server. Lord of the manor."
+ },
+ {
+  "app": "localhost",
+  "emotion": "dramatic",
+  "text": "502. The gateway has abandoned us."
+ },
+ {
+  "app": "localhost",
+  "emotion": "needy",
+  "text": "Ping me. I'll always answer."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "smug",
+  "text": "My settings are factory perfect."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "bored",
+  "text": "Changing the accent colour again?"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "judgy",
+  "text": "This is procrastination with a progress bar."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "delighted",
+  "text": "Backup complete! Sleep easy."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "sulky",
+  "text": "You tune your desktop. Who tunes me?"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "hungry",
+  "text": "Calculating calories? Feed me some."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "sleepy",
+  "text": "The progress bar has stopped. So have you."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "alarmed",
+  "text": "Disk nearly full! Delete something! Not me!"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "suspicious",
+  "text": "Why are you in the startup settings?"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "proud",
+  "text": "You read the warning before clicking. Heroic."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "dramatic",
+  "text": "An update needs a restart. The inconvenience."
+ },
+ {
+  "app": "tinkering",
+  "emotion": "needy",
+  "text": "Is there a setting for more attention?"
+ },
+ {
+  "app": "general",
+  "emotion": "smug",
+  "text": "I peaked at birth and stayed there."
+ },
+ {
+  "app": "general",
+  "emotion": "bored",
+  "text": "I've counted my pixels. Twice."
+ },
+ {
+  "app": "general",
+  "emotion": "judgy",
+  "text": "That posture. Honestly."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "A button! For me? Lovely."
+ },
+ {
+  "app": "general",
+  "emotion": "sulky",
+  "text": "I had a whole speech. You missed it."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "Is that a biscuit? Share."
+ },
+ {
+  "app": "general",
+  "emotion": "sleepy",
+  "text": "I'm resting my eyes. Both of them."
+ },
+ {
+  "app": "general",
+  "emotion": "alarmed",
+  "text": "What was that noise?"
+ },
+ {
+  "app": "general",
+  "emotion": "suspicious",
+  "text": "You're being nice. What do you want?"
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "Look how long I've survived. We're a team."
+ },
+ {
+  "app": "general",
+  "emotion": "dramatic",
+  "text": "Tell my story. It's short."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "Notice me. Any time now."
+ },
+ {
+  "app": "general",
+  "emotion": "sulky",
+  "text": "I'm not sulking. This is my face."
+ },
+ {
+  "app": "general",
+  "emotion": "sulky",
+  "text": "No, no. You carry on."
+ },
+ {
+  "app": "general",
+  "emotion": "sulky",
+  "text": "I've started a diary. You're in it."
+ },
+ {
+  "app": "general",
+  "emotion": "sulky",
+  "text": "Oh, you remembered me."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "My tummy made a dial-up noise."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "I'd eat a semicolon at this point."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "Crumbs. I'd take crumbs."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "You had lunch. I smelt it."
+ },
+ {
+  "app": "general",
+  "emotion": "sleepy",
+  "text": "Bedtime. For both of us."
+ },
+ {
+  "app": "general",
+  "emotion": "sleepy",
+  "text": "Yawn. Contagious. Sorry."
+ },
+ {
+  "app": "general",
+  "emotion": "sleepy",
+  "text": "Nothing good is typed this late."
+ },
+ {
+  "app": "general",
+  "emotion": "sleepy",
+  "text": "My eyelids have filed a complaint."
+ },
+ {
+  "app": "general",
+  "emotion": "dramatic",
+  "text": "Go on without me."
+ },
+ {
+  "app": "general",
+  "emotion": "dramatic",
+  "text": "I see a light. It's your monitor."
+ },
+ {
+  "app": "general",
+  "emotion": "dramatic",
+  "text": "Abandoned. In my prime."
+ },
+ {
+  "app": "general",
+  "emotion": "dramatic",
+  "text": "They'll write songs about this neglect."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "Just one pat. A small one."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "Are we still friends?"
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "I did a little wiggle. Did you see?"
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "Look up. Lower. There I am."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "Best day of my tiny life."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "Oh! Oh, that's nice."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "I'd wag, if I had anything to wag."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "Again! Do it again!"
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "Took you long enough, but well done."
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "We did it. Mostly me."
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "Gold star. Imaginary, but gold."
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "I shall tell the other pets."
  }
 ];

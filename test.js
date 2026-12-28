@@ -2,9 +2,13 @@ const assert = require('assert'), P = require('./src/pet.js');
 const all = eval(require('fs').readFileSync('src/snarks.js','utf8') + ';SNARKS');
 const t = Date.now(), s = {fed: t, seen: t, used: []};
 P.setApp(s, 'slack', t);
-const got = new Set(Array.from({length: 10}, () => P.pickSnark(s, all, 'judgy', t).text));
-assert.equal(got.size, 10);
-assert.equal(P.pickSnark(s, all, 'judgy', t).app, 'slack');
+const emotions = [...new Set(all.map(x => x.emotion))], apps = [...new Set(all.map(x => x.app))];
+for (const app of apps) for (const mood of emotions) {
+  const q = {used: []}; P.setApp(q, app, t);
+  assert(all.some(x => x.app === app && x.emotion === mood), app + ' ' + mood);
+  for (let i = 0; i < 20; i++) assert.equal(P.pickSnark(q, all, mood, t).emotion, mood);
+}
+assert.equal(P.pickSnark(s, all, null, t).app, 'slack');
 assert.equal(P.currentApp(s, t + 21 * 60e3), 'general');
 assert.equal(P.moodFor({fed: t - 3 * 3600e3, seen: t}, t), 'hungry');
 console.log('tests pass');

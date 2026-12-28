@@ -15,7 +15,7 @@ const $ = id => document.getElementById(id);
 const save = () => { try { localStorage.setItem('pet', JSON.stringify(s)); } catch {} };
 
 function draw() {
-  const t = Date.now(), asleep = !!s.asleepAt, mood = asleep ? 'sleepy' : moodFor(s, t), [e, m] = FACES[mood];
+  const t = Date.now(), asleep = !!s.asleepAt, mood = asleep ? 'sleepy' : s.line?.mood || 'smug', [e, m] = FACES[mood];
   $('name').textContent = s.name;
   $('pet').innerHTML = STYLES[s.style] + `<g fill="#2b2b33">${EYES[e]}${MOUTH[m]}</g>`;
   for (const b of $('picker').children) b.classList.toggle('on', b.dataset.style === s.style);
@@ -36,12 +36,15 @@ function draw() {
   save();
 }
 let spokeAt = Date.now();
-function say(text) { spokeAt = Date.now(); $('bubble').textContent = text; draw(); }
+// The line and its emotion are set together, so the face always matches.
+function say(text, mood) { spokeAt = Date.now(); s.line = {text, mood}; $('bubble').textContent = text; draw(); }
 const any = list => list[Math.floor(Math.random() * list.length)];
 function speak() {
   if (s.asleepAt) return;
   const t = Date.now();
-  say(t < s.clingyUntil ? any(EXTRA.clingy) : pickSnark(s, SNARKS, moodFor(s, t), t).text);
+  if (t < s.clingyUntil) return say(any(EXTRA.clingy), 'alarmed');
+  const snark = pickSnark(s, SNARKS, moodFor(s, t), t);
+  say(snark.text, snark.emotion);
 }
 function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; }
 // Every button goes through here, so every press is counted.
@@ -59,7 +62,7 @@ press($('feed'), 'feed', () => {
   const result = feed(s, Date.now());
   if (result === 'refused') return;
   touch('delighted');
-  if (result === 'banned') say(any(EXTRA.banned)); else speak();
+  if (result === 'banned') say(any(EXTRA.banned), 'sulky'); else speak();
 });
 press($('pat'), 'pat', () => {
   const tooMuch = pat(s, Date.now());
@@ -67,7 +70,7 @@ press($('pat'), 'pat', () => {
   speak();
 });
 press($('sleep'), 'sleep', () => sleep(s, Date.now()));
-press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke)); });
+press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke), 'sleepy'); });
 press($('rename'), 'rename', () => { s.name = newName(); });
 for (const [id, body] of Object.entries(STYLES)) {
   const b = document.createElement('button');
@@ -100,6 +103,7 @@ press($('copy'), 'copy', () => { $('log').select(); document.execCommand('copy')
 press($('clear'), 'clear', () => { seenLines.clear(); showLog(); });
 if (!invoke) $('log').placeholder = 'Only works in the desktop app.';
 setInterval(look, 5e3);
+speak();
 setInterval(() => {
   if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();
 }, 5e3);

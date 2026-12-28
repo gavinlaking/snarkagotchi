@@ -16,8 +16,7 @@ function moodFor(s, now) {
   if (mins(s.seen) > 30) return 'sulky';
   if (mins(s.seen) > 20) return 'needy';
   if (h >= 22 || h < 7) return 'sleepy';
-  const moods = ['smug','bored','judgy','suspicious','alarmed','proud','delighted'];
-  return moods[Math.floor(now / (10 * 60e3)) % moods.length];
+  return null; // nothing pressing: the snark chooses the emotion
 }
 // The one seam for context: buttons call this now, real detection can later.
 function setApp(s, app, now) { s.app = app; s.appAt = now; }
@@ -28,12 +27,21 @@ function observe(s, seen, now) {
   else if (s.app === seen) s.appAt = now;
 }
 function currentApp(s, now) { return s.app && now - s.appAt < APP_HOLD ? s.app : 'general'; }
-function pickSnark(s, all, mood, now, r = Math.random) {
-  const app = currentApp(s, now), pool = all.filter(x => x.app === app);
+const AMBIENT = ['smug', 'bored', 'judgy', 'suspicious', 'alarmed', 'proud', 'delighted'];
+// Three dimensions: the app, the emotion, and what has already been said.
+// With a need (hungry, sulky...) the line must match it. Otherwise any ambient
+// line for the app will do, and the face follows the line.
+function pickSnark(s, all, need, now, r = Math.random) {
+  const app = currentApp(s, now);
+  const pool = all.filter(x => need
+    ? x.emotion === need && (x.app === app || x.app === 'general')
+    : x.app === app && AMBIENT.includes(x.emotion));
   let fresh = pool.filter(x => !s.used.includes(x.text));
-  if (!fresh.length) { s.used = s.used.filter(t => !pool.some(x => x.text === t)); fresh = pool; }
-  const match = fresh.filter(x => x.emotion === mood), from = match.length ? match : fresh;
-  const snark = from[Math.floor(r() * from.length)];
+  if (!fresh.length) {
+    s.used = s.used.filter(t => !pool.some(x => x.text === t));
+    fresh = pool.filter(x => x.text !== s.line?.text);
+  }
+  const snark = fresh[Math.floor(r() * fresh.length)];
   s.used.push(snark.text);
   return snark;
 }
