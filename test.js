@@ -31,3 +31,13 @@ P.setApp(o, 'slack', t); P.observe(o, 'terminal', t); assert.equal(o.app, 'slack
 P.observe(o, 'github', t); assert.equal(o.app, 'github');
 P.observe(o, null, t); assert.equal(o.app, 'github');
 console.log('detection tests pass');
+
+const w = {used: []};
+P.observe(w, 'slack', t, () => 0);
+assert.equal(P.settled(w, t + 9e3), false);
+P.observe(w, 'github', t + 9e3, () => 0);
+assert.equal(P.settled(w, t + 12e3), false);
+assert.equal(P.settled(w, t + 19e3), true);
+assert.equal(P.settled(w, t + 30e3), false);
+P.observe(w, 'github', t + 40e3); assert.equal(w.dueAt, undefined);
+console.log('switching tests pass');

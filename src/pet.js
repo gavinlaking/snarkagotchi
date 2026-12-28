@@ -1,5 +1,6 @@
 // Pure logic: no DOM, so it is easy to test.
 const APP_HOLD = 20 * 60e3;
+const SETTLE_MIN = 10e3, SETTLE_MAX = 60e3;
 const PAT_LIMIT = 5, PAT_WINDOW = 10 * 60e3, CLINGY_FOR = 10 * 60e3;
 const FEED_LIMIT = 3, FEED_WINDOW = 30 * 60e3, FEED_BAN = 30 * 60e3;
 function newName(r = Math.random) {
@@ -21,10 +22,20 @@ function moodFor(s, now) {
 // The one seam for context: buttons call this now, real detection can later.
 function setApp(s, app, now) { s.app = app; s.appAt = now; }
 // Feeds in what detection saw. A button press wins until the focused app changes.
-function observe(s, seen, now) {
+function observe(s, seen, now, r = Math.random) {
   if (!seen) return;
-  if (seen !== s.detected) { s.detected = seen; setApp(s, seen, now); }
-  else if (s.app === seen) s.appAt = now;
+  if (seen !== s.detected) {
+    s.detected = seen;
+    setApp(s, seen, now);
+    // A new switch restarts the wait, so flicking between apps stays quiet.
+    s.dueAt = now + SETTLE_MIN + r() * (SETTLE_MAX - SETTLE_MIN);
+  } else if (s.app === seen) s.appAt = now;
+}
+// True once, when you have stayed put long enough after a switch.
+function settled(s, now) {
+  if (!s.dueAt || now < s.dueAt) return false;
+  delete s.dueAt;
+  return true;
 }
 function currentApp(s, now) { return s.app && now - s.appAt < APP_HOLD ? s.app : 'general'; }
 const AMBIENT = ['smug', 'bored', 'judgy', 'suspicious', 'alarmed', 'proud', 'delighted'];
@@ -83,4 +94,4 @@ function wake(s, now) {
   delete s.flash;
   delete s.asleepAt;
 }
-if (typeof module !== 'undefined') module.exports = { observe, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

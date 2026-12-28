@@ -37,7 +37,7 @@ function draw() {
 }
 let spokeAt = Date.now();
 // The line and its emotion are set together, so the face always matches.
-function say(text, mood) { spokeAt = Date.now(); s.line = {text, mood}; $('bubble').textContent = text; draw(); }
+function say(text, mood) { delete s.dueAt; spokeAt = Date.now(); s.line = {text, mood}; $('bubble').textContent = text; draw(); }
 const any = list => list[Math.floor(Math.random() * list.length)];
 function speak() {
   if (s.asleepAt) return;
@@ -82,6 +82,7 @@ for (const [id, body] of Object.entries(STYLES)) {
 press($('blindfold'), 'blindfold', () => {
   s.blindfold = !s.blindfold;
   delete s.detected;
+  delete s.dueAt;
   if (s.blindfold) setApp(s, 'general', Date.now());
 });
 // Only there inside the desktop app. In a plain browser the buttons still work.
@@ -91,7 +92,7 @@ async function look() {
   const seen = await invoke('focused_app').catch(() => null);
   if (s.blindfold || s.asleepAt) return;
   observe(s, seen, Date.now());
-  draw();
+  if (settled(s, Date.now())) speak(); else draw();
   if (!$('record').checked) return;
   const line = await invoke('debug_window', {titles: $('titles').checked}).catch(() => null);
   if (line && !seenLines.has(line)) { seenLines.add(line); showLog(); }
