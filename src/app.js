@@ -28,6 +28,8 @@ function draw() {
   $('wake').hidden = !asleep;
   $('feed').disabled = !canFeed(s, t);
   $('feed').textContent = canFeed(s, t) ? 'Feed' : `Feed (${Math.ceil((s.feedBanUntil - t) / 60e3)} min)`;
+  $('blindfold').textContent = s.blindfold ? 'Remove blindfold' : 'Blindfold';
+  $('blindfold').classList.toggle('on', !!s.blindfold);
   const n = k => (s.today && s.day === new Date(t).toDateString() && s.today[k]) || 0;
   $('tally').textContent = `Today: ${n('feed')} feeds, ${n('pat')} pats, ${n('sleep')} naps`;
   for (const b of $('apps').children) b.classList.toggle('on', b.dataset.app === currentApp(s, t));
@@ -68,6 +70,21 @@ press($('sleep'), 'sleep', () => sleep(s, Date.now()));
 press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke)); });
 press($('rename'), 'rename', () => { s.name = newName(); });
 press($('restyle'), 'restyle', () => { const k = Object.keys(STYLES); s.style = k[(k.indexOf(s.style) + 1) % k.length]; });
+press($('blindfold'), 'blindfold', () => {
+  s.blindfold = !s.blindfold;
+  delete s.detected;
+  if (s.blindfold) setApp(s, 'general', Date.now());
+});
+// Only there inside the desktop app. In a plain browser the buttons still work.
+const invoke = window.__TAURI__?.core.invoke;
+async function look() {
+  if (!invoke || s.blindfold || s.asleepAt) return;
+  const seen = await invoke('focused_app').catch(() => null);
+  if (s.blindfold || s.asleepAt) return;
+  observe(s, seen, Date.now());
+  draw();
+}
+setInterval(look, 5e3);
 setInterval(() => {
   if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();
 }, 5e3);

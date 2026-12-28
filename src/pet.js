@@ -21,6 +21,12 @@ function moodFor(s, now) {
 }
 // The one seam for context: buttons call this now, real detection can later.
 function setApp(s, app, now) { s.app = app; s.appAt = now; }
+// Feeds in what detection saw. A button press wins until the focused app changes.
+function observe(s, seen, now) {
+  if (!seen) return;
+  if (seen !== s.detected) { s.detected = seen; setApp(s, seen, now); }
+  else if (s.app === seen) s.appAt = now;
+}
 function currentApp(s, now) { return s.app && now - s.appAt < APP_HOLD ? s.app : 'general'; }
 function pickSnark(s, all, mood, now, r = Math.random) {
   const app = currentApp(s, now), pool = all.filter(x => x.app === app);
@@ -69,4 +75,4 @@ function wake(s, now) {
   delete s.flash;
   delete s.asleepAt;
 }
-if (typeof module !== 'undefined') module.exports = { newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { observe, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

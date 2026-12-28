@@ -5,4 +5,4 @@ header{display:flex;gap:6px;justify-content:center;align-items:center}h1{font-si
 button{font:inherit;font-size:.85rem;border:1px solid #2b2b33;border-radius:8px;background:#fff;padding:4px 10px;cursor:pointer}
 #care,#apps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button.on{background:#2b2b33;color:#fff}
 [hidden]{display:none!important}button:disabled{opacity:.45;cursor:not-allowed}
-.asleep #bubble,.asleep .hint,.asleep #apps,.asleep #rename,.asleep #restyle,.asleep #feed,.asleep #pat,.asleep #sleep{display:none}
+.asleep #bubble,.asleep .hint,.asleep #apps,.asleep #rename,.asleep #restyle,.asleep #feed,.asleep #pat,.asleep #sleep,.asleep #blindfold{display:none}

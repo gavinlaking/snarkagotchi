@@ -9,6 +9,12 @@
 
 The first build takes some minutes.
 
+## App detection
+
+Install the GNOME extension Window Calls. Without it, use the app buttons.
+
 ## Test
 
 `node test.js`
+
+`cd src-tauri && cargo test`
