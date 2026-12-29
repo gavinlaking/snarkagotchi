@@ -47,3 +47,11 @@ P.setSettle(d, '30', '5'); assert.deepEqual(d.settle, {min: 5e3, max: 30e3});
 P.setSettle(d, '', '9999'); assert.deepEqual(d.settle, {min: 5e3, max: 600e3});
 P.setSettle(d, 2, 2); P.observe(d, 'slack', t); assert.equal(d.dueAt, t + 2e3);
 console.log('settings tests pass');
+
+for (const x of all) assert(!x.eyes || P.GESTURES[x.eyes], x.text);
+for (const g of ['long', 'wink', 'side', 'roll']) assert(all.some(x => x.eyes === g), g);
+const idles = mood => new Set([...Array(100).keys()].map(i => P.idleGesture(mood, () => i / 100)));
+assert.deepEqual([...idles('smug')].sort(), ['blink', 'long', 'side', 'wink']);
+assert(!idles('sulky').has('wink'));
+assert.equal(P.nextBlink(() => 0), 3e3);
+console.log('eye tests pass');

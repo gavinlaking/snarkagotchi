@@ -1,7 +1,11 @@
 const APPS = {firefox:'Firefox',chrome:'Chrome',terminal:'Terminal',outlook:'Outlook',slack:'Slack',teams:'Teams',heroku_ci:'Heroku CI',github:'GitHub',clickup:'ClickUp',brave:'Brave',editor:'Editor',claude:'Claude',localhost:'Localhost',tinkering:'Tinkering',general:'Something else'};
 const dot = (x, r) => `<circle cx="${x}" cy="58" r="${r}"/>`, line = d => `<path d="${d}" fill="none" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>`;
 const EYES = {open: dot(46,5)+dot(74,5), wide: dot(46,8)+dot(74,8), shut: line('M39 58h14M67 58h14'),
+  wink: dot(46,5) + line('M67 60q7-6 14 0'),
   happy: line('M39 60q7-9 14 0M67 60q7-9 14 0'), side: dot(50,4)+dot(78,4)+line('M39 50h14M67 50h14')};
+// Eyes with whites, so you can see where they are looking.
+const gazing = (dx, dy) => [46, 74].map(x => `<circle cx="${x}" cy="58" r="10" fill="#fff" stroke="#2b2b33" stroke-width="2.5"/><circle cx="${x + dx}" cy="${58 + dy}" r="4.5"/>`).join('');
+Object.assign(EYES, {left: gazing(-4.5,0), upLeft: gazing(-3.2,-3.2), up: gazing(0,-4.5), upRight: gazing(3.2,-3.2), right: gazing(4.5,0), centre: gazing(0,0)});
 const MOUTH = {smile: line('M48 76q12 10 24 0'), frown: line('M48 82q12-10 24 0'), flat: line('M50 79h20'),
   smirk: line('M50 80q12 3 22-7'), o: '<ellipse cx="60" cy="80" rx="7" ry="9"/>'};
 const FACES = {smug:['happy','smirk'],bored:['shut','flat'],judgy:['side','flat'],delighted:['happy','smile'],sulky:['shut','frown'],hungry:['wide','o'],
@@ -14,10 +18,16 @@ if (!s.asleepAt) s.seen = now;
 const $ = id => document.getElementById(id);
 const save = () => { try { localStorage.setItem('pet', JSON.stringify(s)); } catch {} };
 
+const moodNow = () => s.asleepAt ? 'sleepy' : s.line?.mood || 'smug';
+let gaze = null; // eyes that a gesture shows in place of the mood's own
+function drawPet() {
+  const [e, m] = FACES[moodNow()];
+  $('pet').innerHTML = STYLES[s.style] + `<g fill="#2b2b33">${EYES[!s.asleepAt && gaze || e]}${MOUTH[m]}</g>`;
+}
 function draw() {
-  const t = Date.now(), asleep = !!s.asleepAt, mood = asleep ? 'sleepy' : s.line?.mood || 'smug', [e, m] = FACES[mood];
+  const t = Date.now(), asleep = !!s.asleepAt, mood = moodNow();
   $('name').textContent = s.name;
-  $('pet').innerHTML = STYLES[s.style] + `<g fill="#2b2b33">${EYES[e]}${MOUTH[m]}</g>`;
+  drawPet();
   for (const b of $('picker').children) b.classList.toggle('on', b.dataset.style === s.style);
   // While asleep, the meters stay where they were.
   const left = (since, mins) => Math.max(0, 1 - ((s.asleepAt || t) - since) / (mins * 60e3));
@@ -35,16 +45,35 @@ function draw() {
   for (const b of $('apps').children) b.classList.toggle('on', b.dataset.app === currentApp(s, t));
   save();
 }
+// Only one gesture runs at a time. A new one replaces it, then idle blinking resumes.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let eyeTimer;
+function gesture(name, wait) {
+  clearTimeout(eyeTimer);
+  gaze = null;
+  const step = ([next, ...rest]) => {
+    gaze = next ? next[0] : null;
+    drawPet();
+    if (next) eyeTimer = setTimeout(step, next[1], rest); else idle();
+  };
+  eyeTimer = setTimeout(() => still.matches || s.asleepAt ? idle() : step(GESTURES[name || idleGesture(moodNow())]), wait);
+}
+function idle() { gesture(null, nextBlink()); }
 let spokeAt = Date.now();
 // The line and its emotion are set together, so the face always matches.
-function say(text, mood) { delete s.dueAt; spokeAt = Date.now(); s.line = {text, mood}; $('bubble').textContent = text; draw(); }
+// Lines without a gesture just get the usual blinks.
+function say(text, mood, eyes) {
+  delete s.dueAt; spokeAt = Date.now(); s.line = {text, mood}; $('bubble').textContent = text;
+  if (eyes) gesture(eyes, 600); else idle();
+  draw();
+}
 const any = list => list[Math.floor(Math.random() * list.length)];
 function speak() {
   if (s.asleepAt) return;
   const t = Date.now();
   if (t < s.clingyUntil) return say(any(EXTRA.clingy), 'alarmed');
   const snark = pickSnark(s, SNARKS, moodFor(s, t), t);
-  say(snark.text, snark.emotion);
+  say(snark.text, snark.emotion, snark.eyes);
 }
 function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; }
 // Every button goes through here, so every press is counted.

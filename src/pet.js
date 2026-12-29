@@ -48,7 +48,8 @@ function settled(s, now) {
 }
 function currentApp(s, now) { return s.app && now - s.appAt < APP_HOLD ? s.app : 'general'; }
 const AMBIENT = ['smug', 'bored', 'judgy', 'suspicious', 'alarmed', 'proud', 'delighted'];
-// Three dimensions: the app, the emotion, and what has already been said.
+// Four dimensions: the app, the emotion, what has already been said, and what the
+// eyes do about it (the optional `eyes` on a line, a key of GESTURES).
 // With a need (hungry, sulky...) the line must match it. Otherwise any ambient
 // line for the app will do, and the face follows the line.
 function pickSnark(s, all, need, now, r = Math.random) {
@@ -65,6 +66,24 @@ function pickSnark(s, all, need, now, r = Math.random) {
   s.used.push(snark.text);
   return snark;
 }
+// What the eyes do: each step is [eyes to show, milliseconds].
+const GESTURES = {
+  blink: [['shut', 140]],
+  long: [['shut', 1000]],
+  wink: [['wink', 450]],
+  side: [['left', 800], ['right', 1000]],
+  roll: [['left', 160], ['upLeft', 160], ['up', 260], ['upRight', 160], ['right', 160], ['centre', 200]]
+};
+const WINKERS = ['smug', 'delighted', 'proud'];
+// Between snarks: mostly blinks. Never a roll, because a line has to earn that.
+function idleGesture(mood, r = Math.random) {
+  const n = r();
+  if (n < 0.08) return 'side';
+  if (n < 0.18) return 'long';
+  if (n < 0.25 && WINKERS.includes(mood)) return 'wink';
+  return 'blink';
+}
+const nextBlink = (r = Math.random) => 3e3 + r() * 4e3;
 // Counts every press, all time and for today.
 function count(s, button, now) {
   const day = new Date(now).toDateString();
@@ -103,4 +122,4 @@ function wake(s, now) {
   delete s.flash;
   delete s.asleepAt;
 }
-if (typeof module !== 'undefined') module.exports = { setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { GESTURES, idleGesture, nextBlink, setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

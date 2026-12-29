@@ -2,7 +2,8 @@ const SNARKS=[
  {
   "app": "firefox",
   "emotion": "judgy",
-  "text": "Forty tabs. You're not reading any of them."
+  "text": "Forty tabs. You're not reading any of them.",
+  "eyes": "side"
  },
  {
   "app": "firefox",
@@ -17,7 +18,8 @@ const SNARKS=[
  {
   "app": "firefox",
   "emotion": "suspicious",
-  "text": "That's a very fast tab close."
+  "text": "That's a very fast tab close.",
+  "eyes": "side"
  },
  {
   "app": "firefox",
@@ -67,7 +69,8 @@ const SNARKS=[
  {
   "app": "chrome",
   "emotion": "suspicious",
-  "text": "Incognito? I'm not judging. I am."
+  "text": "Incognito? I'm not judging. I am.",
+  "eyes": "side"
  },
  {
   "app": "chrome",
@@ -117,12 +120,14 @@ const SNARKS=[
  {
   "app": "terminal",
   "emotion": "judgy",
-  "text": "You typed gti again."
+  "text": "You typed gti again.",
+  "eyes": "long"
  },
  {
   "app": "terminal",
   "emotion": "suspicious",
-  "text": "rm -rf? Talk me through your thinking."
+  "text": "rm -rf? Talk me through your thinking.",
+  "eyes": "long"
  },
  {
   "app": "terminal",
@@ -152,7 +157,8 @@ const SNARKS=[
  {
   "app": "outlook",
   "emotion": "bored",
-  "text": "Another meeting that could've been a nap."
+  "text": "Another meeting that could've been a nap.",
+  "eyes": "roll"
  },
  {
   "app": "outlook",
@@ -202,12 +208,14 @@ const SNARKS=[
  {
   "app": "slack",
   "emotion": "judgy",
-  "text": "'Quick question.' It won't be."
+  "text": "'Quick question.' It won't be.",
+  "eyes": "roll"
  },
  {
   "app": "slack",
   "emotion": "suspicious",
-  "text": "Several people are typing. About you?"
+  "text": "Several people are typing. About you?",
+  "eyes": "side"
  },
  {
   "app": "slack",
@@ -222,7 +230,8 @@ const SNARKS=[
  {
   "app": "slack",
   "emotion": "alarmed",
-  "text": "@channel. Everybody hide."
+  "text": "@channel. Everybody hide.",
+  "eyes": "side"
  },
  {
   "app": "slack",
@@ -232,7 +241,8 @@ const SNARKS=[
  {
   "app": "slack",
   "emotion": "smug",
-  "text": "Set yourself to away. We both know."
+  "text": "Set yourself to away. We both know.",
+  "eyes": "wink"
  },
  {
   "app": "slack",
@@ -302,7 +312,8 @@ const SNARKS=[
  {
   "app": "heroku_ci",
   "emotion": "alarmed",
-  "text": "Red build. Act natural."
+  "text": "Red build. Act natural.",
+  "eyes": "side"
  },
  {
   "app": "heroku_ci",
@@ -312,7 +323,8 @@ const SNARKS=[
  {
   "app": "heroku_ci",
   "emotion": "judgy",
-  "text": "'Flaky test.' Sure it is."
+  "text": "'Flaky test.' Sure it is.",
+  "eyes": "roll"
  },
  {
   "app": "heroku_ci",
@@ -322,7 +334,8 @@ const SNARKS=[
  {
   "app": "heroku_ci",
   "emotion": "suspicious",
-  "text": "It passed on the third retry. Explain."
+  "text": "It passed on the third retry. Explain.",
+  "eyes": "side"
  },
  {
   "app": "heroku_ci",
@@ -352,7 +365,8 @@ const SNARKS=[
  {
   "app": "github",
   "emotion": "judgy",
-  "text": "Commit message: 'fix'. Poetry."
+  "text": "Commit message: 'fix'. Poetry.",
+  "eyes": "roll"
  },
  {
   "app": "github",
@@ -362,7 +376,8 @@ const SNARKS=[
  {
   "app": "github",
   "emotion": "proud",
-  "text": "Merged! You clever thing."
+  "text": "Merged! You clever thing.",
+  "eyes": "wink"
  },
  {
   "app": "github",
@@ -372,12 +387,14 @@ const SNARKS=[
  {
   "app": "github",
   "emotion": "smug",
-  "text": "Another nitpick about naming. Brave."
+  "text": "Another nitpick about naming. Brave.",
+  "eyes": "roll"
  },
  {
   "app": "github",
   "emotion": "bored",
-  "text": "That pull request is old enough to vote."
+  "text": "That pull request is old enough to vote.",
+  "eyes": "roll"
  },
  {
   "app": "github",
@@ -407,12 +424,14 @@ const SNARKS=[
  {
   "app": "clickup",
   "emotion": "smug",
-  "text": "My to-do list says 'be cute'. Done."
+  "text": "My to-do list says 'be cute'. Done.",
+  "eyes": "wink"
  },
  {
   "app": "clickup",
   "emotion": "bored",
-  "text": "Organising tasks, to avoid doing tasks."
+  "text": "Organising tasks, to avoid doing tasks.",
+  "eyes": "roll"
  },
  {
   "app": "clickup",
@@ -427,7 +446,8 @@ const SNARKS=[
  {
   "app": "clickup",
   "emotion": "suspicious",
-  "text": "Who made this urgent? Was it you?"
+  "text": "Who made this urgent? Was it you?",
+  "eyes": "side"
  },
  {
   "app": "clickup",
@@ -477,7 +497,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "sulky",
-  "text": "Fine. Ignore me."
+  "text": "Fine. Ignore me.",
+  "eyes": "roll"
  },
  {
   "app": "general",
@@ -502,7 +523,8 @@ const SNARKS=[
  {
   "app": "editor",
   "emotion": "judgy",
-  "text": "That variable is called 'data2'. Shame."
+  "text": "That variable is called 'data2'. Shame.",
+  "eyes": "long"
  },
  {
   "app": "editor",
@@ -527,12 +549,14 @@ const SNARKS=[
  {
   "app": "editor",
   "emotion": "bored",
-  "text": "Renaming things again?"
+  "text": "Renaming things again?",
+  "eyes": "roll"
  },
  {
   "app": "brave",
   "emotion": "smug",
-  "text": "Brave. The browser, not you."
+  "text": "Brave. The browser, not you.",
+  "eyes": "wink"
  },
  {
   "app": "brave",
@@ -542,7 +566,8 @@ const SNARKS=[
  {
   "app": "brave",
   "emotion": "judgy",
-  "text": "A third browser. Commitment issues?"
+  "text": "A third browser. Commitment issues?",
+  "eyes": "long"
  },
  {
   "app": "brave",
@@ -562,7 +587,8 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "sulky",
-  "text": "Asking the other AI again, are we?"
+  "text": "Asking the other AI again, are we?",
+  "eyes": "roll"
  },
  {
   "app": "claude",
@@ -572,7 +598,8 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "suspicious",
-  "text": "Were you talking about me in there?"
+  "text": "Were you talking about me in there?",
+  "eyes": "side"
  },
  {
   "app": "claude",
@@ -587,12 +614,14 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "smug",
-  "text": "It writes essays. I have cheekbones."
+  "text": "It writes essays. I have cheekbones.",
+  "eyes": "wink"
  },
  {
   "app": "localhost",
   "emotion": "smug",
-  "text": "Works on your machine. Of course it does."
+  "text": "Works on your machine. Of course it does.",
+  "eyes": "roll"
  },
  {
   "app": "localhost",
@@ -622,7 +651,8 @@ const SNARKS=[
  {
   "app": "tinkering",
   "emotion": "judgy",
-  "text": "Fiddling with settings is not work."
+  "text": "Fiddling with settings is not work.",
+  "eyes": "long"
  },
  {
   "app": "tinkering",
@@ -652,7 +682,8 @@ const SNARKS=[
  {
   "app": "firefox",
   "emotion": "smug",
-  "text": "I know where your tabs are buried."
+  "text": "I know where your tabs are buried.",
+  "eyes": "wink"
  },
  {
   "app": "firefox",
@@ -692,7 +723,8 @@ const SNARKS=[
  {
   "app": "firefox",
   "emotion": "suspicious",
-  "text": "Why did you just minimise that?"
+  "text": "Why did you just minimise that?",
+  "eyes": "side"
  },
  {
   "app": "firefox",
@@ -722,7 +754,8 @@ const SNARKS=[
  {
   "app": "chrome",
   "emotion": "judgy",
-  "text": "'Restore pages?' You never learn."
+  "text": "'Restore pages?' You never learn.",
+  "eyes": "roll"
  },
  {
   "app": "chrome",
@@ -782,7 +815,8 @@ const SNARKS=[
  {
   "app": "terminal",
   "emotion": "judgy",
-  "text": "'chmod 777'. Standards have fallen."
+  "text": "'chmod 777'. Standards have fallen.",
+  "eyes": "long"
  },
  {
   "app": "terminal",
@@ -802,7 +836,8 @@ const SNARKS=[
  {
   "app": "terminal",
   "emotion": "sleepy",
-  "text": "The cursor blinks. So do you. Slowly."
+  "text": "The cursor blinks. So do you. Slowly.",
+  "eyes": "long"
  },
  {
   "app": "terminal",
@@ -837,7 +872,8 @@ const SNARKS=[
  {
   "app": "outlook",
   "emotion": "bored",
-  "text": "Another newsletter you'll never unsubscribe from."
+  "text": "Another newsletter you'll never unsubscribe from.",
+  "eyes": "roll"
  },
  {
   "app": "outlook",
@@ -902,7 +938,8 @@ const SNARKS=[
  {
   "app": "slack",
   "emotion": "judgy",
-  "text": "You typed 'no worries'. There were worries."
+  "text": "You typed 'no worries'. There were worries.",
+  "eyes": "side"
  },
  {
   "app": "slack",
@@ -957,7 +994,8 @@ const SNARKS=[
  {
   "app": "teams",
   "emotion": "bored",
-  "text": "Slide forty-three. Of course there's more."
+  "text": "Slide forty-three. Of course there's more.",
+  "eyes": "roll"
  },
  {
   "app": "teams",
@@ -967,7 +1005,8 @@ const SNARKS=[
  {
   "app": "teams",
   "emotion": "delighted",
-  "text": "Cancelled meeting! Do a little dance."
+  "text": "Cancelled meeting! Do a little dance.",
+  "eyes": "wink"
  },
  {
   "app": "teams",
@@ -1022,12 +1061,14 @@ const SNARKS=[
  {
   "app": "heroku_ci",
   "emotion": "judgy",
-  "text": "You pressed retry. That's not debugging."
+  "text": "You pressed retry. That's not debugging.",
+  "eyes": "long"
  },
  {
   "app": "heroku_ci",
   "emotion": "delighted",
-  "text": "Tests passed! Quick, merge before they notice."
+  "text": "Tests passed! Quick, merge before they notice.",
+  "eyes": "wink"
  },
  {
   "app": "heroku_ci",
@@ -1082,7 +1123,8 @@ const SNARKS=[
  {
   "app": "github",
   "emotion": "judgy",
-  "text": "'LGTM' in four seconds. Read it, did you?"
+  "text": "'LGTM' in four seconds. Read it, did you?",
+  "eyes": "side"
  },
  {
   "app": "github",
@@ -1112,7 +1154,8 @@ const SNARKS=[
  {
   "app": "github",
   "emotion": "suspicious",
-  "text": "'Minor refactor', forty files. Sure."
+  "text": "'Minor refactor', forty files. Sure.",
+  "eyes": "roll"
  },
  {
   "app": "github",
@@ -1142,7 +1185,8 @@ const SNARKS=[
  {
   "app": "clickup",
   "emotion": "judgy",
-  "text": "You made a subtask for a subtask."
+  "text": "You made a subtask for a subtask.",
+  "eyes": "roll"
  },
  {
   "app": "clickup",
@@ -1182,7 +1226,8 @@ const SNARKS=[
  {
   "app": "clickup",
   "emotion": "dramatic",
-  "text": "Another status column. Where will it end?"
+  "text": "Another status column. Where will it end?",
+  "eyes": "roll"
  },
  {
   "app": "clickup",
@@ -1202,7 +1247,8 @@ const SNARKS=[
  {
   "app": "editor",
   "emotion": "judgy",
-  "text": "A comment saying 'temporary'. Liar."
+  "text": "A comment saying 'temporary'. Liar.",
+  "eyes": "side"
  },
  {
   "app": "editor",
@@ -1232,7 +1278,8 @@ const SNARKS=[
  {
   "app": "editor",
   "emotion": "suspicious",
-  "text": "Who wrote this? Check the blame. Oh."
+  "text": "Who wrote this? Check the blame. Oh.",
+  "eyes": "side"
  },
  {
   "app": "editor",
@@ -1312,7 +1359,8 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "smug",
-  "text": "It gives long answers. I give good ones."
+  "text": "It gives long answers. I give good ones.",
+  "eyes": "wink"
  },
  {
   "app": "claude",
@@ -1322,7 +1370,8 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "judgy",
-  "text": "You asked it to rewrite a two-line message."
+  "text": "You asked it to rewrite a two-line message.",
+  "eyes": "roll"
  },
  {
   "app": "claude",
@@ -1362,7 +1411,8 @@ const SNARKS=[
  {
   "app": "claude",
   "emotion": "dramatic",
-  "text": "'You're absolutely right.' Chaos is coming."
+  "text": "'You're absolutely right.' Chaos is coming.",
+  "eyes": "roll"
  },
  {
   "app": "claude",
@@ -1437,12 +1487,14 @@ const SNARKS=[
  {
   "app": "tinkering",
   "emotion": "bored",
-  "text": "Changing the accent colour again?"
+  "text": "Changing the accent colour again?",
+  "eyes": "roll"
  },
  {
   "app": "tinkering",
   "emotion": "judgy",
-  "text": "This is procrastination with a progress bar."
+  "text": "This is procrastination with a progress bar.",
+  "eyes": "long"
  },
  {
   "app": "tinkering",
@@ -1492,7 +1544,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "smug",
-  "text": "I peaked at birth and stayed there."
+  "text": "I peaked at birth and stayed there.",
+  "eyes": "wink"
  },
  {
   "app": "general",
@@ -1502,7 +1555,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "judgy",
-  "text": "That posture. Honestly."
+  "text": "That posture. Honestly.",
+  "eyes": "long"
  },
  {
   "app": "general",
@@ -1517,22 +1571,26 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "hungry",
-  "text": "Is that a biscuit? Share."
+  "text": "Is that a biscuit? Share.",
+  "eyes": "side"
  },
  {
   "app": "general",
   "emotion": "sleepy",
-  "text": "I'm resting my eyes. Both of them."
+  "text": "I'm resting my eyes. Both of them.",
+  "eyes": "long"
  },
  {
   "app": "general",
   "emotion": "alarmed",
-  "text": "What was that noise?"
+  "text": "What was that noise?",
+  "eyes": "side"
  },
  {
   "app": "general",
   "emotion": "suspicious",
-  "text": "You're being nice. What do you want?"
+  "text": "You're being nice. What do you want?",
+  "eyes": "side"
  },
  {
   "app": "general",
@@ -1552,7 +1610,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "sulky",
-  "text": "I'm not sulking. This is my face."
+  "text": "I'm not sulking. This is my face.",
+  "eyes": "roll"
  },
  {
   "app": "general",
@@ -1587,7 +1646,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "hungry",
-  "text": "You had lunch. I smelt it."
+  "text": "You had lunch. I smelt it.",
+  "eyes": "side"
  },
  {
   "app": "general",
@@ -1677,7 +1737,8 @@ const SNARKS=[
  {
   "app": "general",
   "emotion": "proud",
-  "text": "We did it. Mostly me."
+  "text": "We did it. Mostly me.",
+  "eyes": "wink"
  },
  {
   "app": "general",
