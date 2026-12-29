@@ -24,24 +24,43 @@ fn line(class: &str, title: &str, titles: bool) -> Option<String> {
     Some(out)
 }
 
-fn focused_window() -> Option<(String, String)> {
+/// Keeps the pet's own window above the others, or stops doing so. Wayland will not
+/// let an app do this itself, so Window Calls does it. Returns false if it could not.
+pub fn set_above(on: bool) -> bool {
+    let id = window_calls(&["List"]).and_then(|reply| own_window(&reply, std::process::id()));
+    let method = if on { "MakeAbove" } else { "UnmakeAbove" };
+    id.is_some_and(|id| window_calls(&[method, "u", &id.to_string()]).is_some())
+}
+
+fn own_window(reply: &str, pid: u32) -> Option<u64> {
+    windows(reply)?.iter().find(|w| w["pid"] == pid)?["id"].as_u64()
+}
+
+/// Calls a method of the Window Calls extension and returns the raw reply.
+fn window_calls(method: &[&str]) -> Option<String> {
     let out = Command::new("busctl")
         .args([
             "--user", "--json=short", "call", "org.gnome.Shell",
             "/org/gnome/Shell/Extensions/Windows",
-            "org.gnome.Shell.Extensions.Windows", "List",
+            "org.gnome.Shell.Extensions.Windows",
         ])
+        .args(method)
         .output()
         .ok()?;
-    if !out.status.success() {
-        return None;
-    }
-    parse(&String::from_utf8_lossy(&out.stdout))
+    out.status.success().then(|| String::from_utf8_lossy(&out.stdout).into_owned())
+}
+
+fn focused_window() -> Option<(String, String)> {
+    parse(&window_calls(&["List"])?)
+}
+
+fn windows(reply: &str) -> Option<Vec<serde_json::Value>> {
+    let reply: serde_json::Value = serde_json::from_str(reply).ok()?;
+    serde_json::from_str(reply["data"][0].as_str()?).ok()
 }
 
 fn parse(reply: &str) -> Option<(String, String)> {
-    let reply: serde_json::Value = serde_json::from_str(reply).ok()?;
-    let windows: Vec<serde_json::Value> = serde_json::from_str(reply["data"][0].as_str()?).ok()?;
+    let windows = windows(reply)?;
     let w = windows.iter().find(|w| w["focus"] == true)?;
     let text = |key: &str| w[key].as_str().unwrap_or("").to_string();
     Some((text("wm_class"), text("title")))
@@ -112,6 +131,13 @@ mod tests {
     fn leaves_titles_out_unless_asked() {
         assert_eq!(line("firefox", "Secret", false).unwrap(), "firefox -> firefox");
         assert_eq!(line("firefox", "Secret", true).unwrap(), "firefox -> firefox | Secret");
+    }
+
+    #[test]
+    fn finds_its_own_window() {
+        let reply = r#"{"type":"s","data":["[{\"pid\":7,\"id\":100},{\"pid\":42,\"id\":3000000001}]"]}"#;
+        assert_eq!(own_window(reply, 42), Some(3000000001));
+        assert_eq!(own_window(reply, 9), None);
     }
 
     #[test]

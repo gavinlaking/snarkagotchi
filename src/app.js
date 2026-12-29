@@ -87,6 +87,25 @@ press($('blindfold'), 'blindfold', () => {
 });
 // Only there inside the desktop app. In a plain browser the buttons still work.
 const invoke = window.__TAURI__?.core.invoke;
+// Shows what really happened, not what was asked for. The choice itself is saved.
+async function pin(on) {
+  const done = await invoke('set_on_top', {on}).catch(() => false);
+  if (!done) return false;
+  s.onTop = on;
+  $('pin').classList.toggle('on', on);
+  $('pin').setAttribute('aria-pressed', on);
+  save();
+  return true;
+}
+if (invoke) {
+  $('pin').hidden = false;
+  press($('pin'), 'pin', async () => {
+    if (!await pin(!$('pin').classList.contains('on')) && !s.asleepAt) say(any(EXTRA.noPin), 'sulky');
+  });
+  // The window may not be on screen yet, so try for a few seconds.
+  const restore = async tries => { if (s.onTop && !$('pin').classList.contains('on') && !await pin(true) && tries > 1) setTimeout(restore, 1e3, tries - 1); };
+  restore(5);
+}
 async function look() {
   if (!invoke || s.blindfold || s.asleepAt) return;
   const seen = await invoke('focused_app').catch(() => null);

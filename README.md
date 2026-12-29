@@ -13,6 +13,12 @@ The first build takes some minutes.
 
 Install the GNOME extension Window Calls. Without it, use the app buttons.
 
+## Always on top
+
+Select the pin at the top right. Select it again to stop. The app remembers your choice.
+
+On GNOME with Wayland, this also needs Window Calls.
+
 ## Debug list
 
 Open **Options**, then **Debug**, and tick **Record**. The blindfold and sleep stop the recording.
