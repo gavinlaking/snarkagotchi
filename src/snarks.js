@@ -2701,5 +2701,95 @@ const SNARKS=[
   "emotion": "hungry",
   "text": "I'd sell your secrets for a sausage roll.",
   "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You said 'great question' to buy time. Exquisite.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You frown at the screen so nobody comes over. Genius.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You said 'interesting' and meant 'no'. Fluent.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You took notes. It was a drawing of a duck. Stunning.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You blamed the Wi-Fi. The Wi-Fi was fine. Flawless.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You agreed with whoever spoke last. Statesmanlike.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You repeated their point, but slower. Visionary.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You said 'I'll look into it'. You won't. Poised.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You laughed at a joke you didn't hear. Seamless.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You said 'as we discussed'. Nobody discussed it. Regal.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You asked a question to prove you were awake. Textbook.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You typed loudly so they'd think it was notes. Bravo!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You carried a laptop about to look needed. Sublime!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You put 'focus time' in the calendar. For this. Daring.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You said 'sorry, I was on mute'. You weren't. Slick.",
+  "eyes": "side"
  }
 ];
