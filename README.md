@@ -27,6 +27,12 @@ Without it, the pet uses general remarks and office banter. You can also tell it
 
 Window titles stay on your computer. The app uses them to recognise websites such as GitHub, and does not save them. **Blindfold** stops all detection.
 
+## Rate the snarks
+
+Select a face beside the pet: good, neutral or bad. Select it again to remove the rating. The app remembers your ratings.
+
+To share them, open **Options**, then **Debug**, and select **Copy ratings**. The list has only the pet's own lines, never window titles.
+
 ## Always on top
 
 Select the pin at the top right. Select it again to stop. The app remembers your choice.

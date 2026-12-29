@@ -16,6 +16,9 @@ button:focus-visible{outline:3px solid #ffd166}button:disabled{opacity:.45;curso
 #bubble::after{content:'';position:absolute;bottom:-9px;left:calc(50% - 9px);border:9px solid transparent;border-bottom:0;border-top-color:#fff}
 #pet{width:160px;height:160px;transform-origin:50% 90%;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 3px #0003)}
 @keyframes bob{50%{transform:translateY(-5px) scale(1.02,.98)}}
+.stage{position:relative}#rate{position:absolute;right:-4px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+#rate button{width:30px;height:30px;padding:3px;background:#fff;box-shadow:0 2px 0 #0002;opacity:.6}#rate button:hover,#rate button.on{opacity:1}#rate button.on{background:var(--pink)}
+#rate svg{display:block;width:100%;height:100%}
 #mood{margin:2px 0 8px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
 .meters{display:flex;gap:12px}.meters label{flex:1;font-size:.7rem;font-weight:700}meter{display:block;width:100%;height:10px}
 #care{display:flex;justify-content:center;gap:10px;margin-top:14px}
@@ -27,7 +30,7 @@ button:focus-visible{outline:3px solid #ffd166}button:disabled{opacity:.45;curso
 #debug{font-size:.75rem;color:var(--muted);margin-top:12px}
 textarea{width:100%;margin:8px 0;font:.72rem monospace;white-space:pre;background:#14121f;color:var(--text);border:0;border-radius:8px;padding:8px}
 .asleep .screen{background:linear-gradient(#27305c,#161b38);color:#dfe4ff}.asleep #pet{animation-duration:5s}
-.asleep #bubble,.asleep .meters,.asleep #options,.asleep #feed,.asleep #pat,.asleep #sleep{display:none}
+.asleep #bubble,.asleep #rate,.asleep .meters,.asleep #options,.asleep #feed,.asleep #pat,.asleep #sleep{display:none}
 @media (prefers-reduced-motion:reduce){#pet{animation:none}}
 #options{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--muted)}
 fieldset{border:1px solid var(--panel);border-radius:10px;margin:8px 0;display:flex;justify-content:center;gap:14px}

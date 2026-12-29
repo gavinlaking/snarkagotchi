@@ -116,6 +116,21 @@ function feed(s, now) {
   s.feeds = [];
   return 'banned';
 }
+const RATINGS = ['good', 'neutral', 'bad'];
+// One rating per line. The same rating again takes it back.
+function rate(s, text, rating) {
+  s.ratings = s.ratings || {};
+  if (s.ratings[text] === rating) delete s.ratings[text]; else s.ratings[text] = rating;
+}
+// Best first. Built only from our own lines, so no window titles can get in.
+function ratedLines(s, all) {
+  return Object.entries(s.ratings || {})
+    .sort((a, b) => RATINGS.indexOf(a[1]) - RATINGS.indexOf(b[1]))
+    .map(([text, rating]) => {
+      const x = all.find(x => x.text === text) || {app: 'reaction'};
+      return [rating, x.app, x.emotion || '-', x.eyes || '-', text].join(' | ');
+    });
+}
 const snarkEvery = (s, now) => now < s.clingyUntil ? 30e3 : 2 * 60e3;
 function sleep(s, now) { s.asleepAt = now; }
 // Time stands still while asleep, so every timer moves on by the length of the nap.
@@ -127,4 +142,4 @@ function wake(s, now) {
   delete s.flash;
   delete s.asleepAt;
 }
-if (typeof module !== 'undefined') module.exports = { GESTURES, idleGesture, nextBlink, setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { RATINGS, rate, ratedLines, GESTURES, idleGesture, nextBlink, setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

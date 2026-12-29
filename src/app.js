@@ -35,6 +35,10 @@ function draw() {
   $('attention').value = left(s.seen, 60);
   $('mood').textContent = asleep ? 'Asleep. Zzz.' : 'Feeling ' + mood;
   document.body.classList.toggle('asleep', asleep);
+  for (const b of $('rate').children) {
+    const on = !!s.line && s.ratings?.[s.line.text] === b.dataset.rating;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  }
   $('wake').hidden = !asleep;
   $('feed').disabled = !canFeed(s, t);
   $('feed').textContent = canFeed(s, t) ? 'Feed' : `Feed (${Math.ceil((s.feedBanUntil - t) / 60e3)} min)`;
@@ -110,6 +114,23 @@ for (const [id, body] of Object.entries(STYLES)) {
   press(b, 'restyle', () => { s.style = id; });
   $('picker').append(b);
 }
+// Drawn here because not every Linux desktop has an emoji font.
+const RATING_FACES = {
+  good: ['Made me laugh', '#ffd34d', '<path d="M6 10q2-3 4 0M14 10q2-3 4 0" fill="none" stroke="#2b2b33" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 13h11q-1 6-5.5 6t-5.5-6Z" fill="#2b2b33"/>'],
+  neutral: ['Meh', '#cfd3dd', '<circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/><path d="M8 16h8" stroke="#2b2b33" stroke-width="1.8" stroke-linecap="round"/>'],
+  bad: ['Not funny', '#ff9a8b', '<circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/><path d="M8 17.5q4-4 8 0" fill="none" stroke="#2b2b33" stroke-width="1.8" stroke-linecap="round"/>']
+};
+const showRatings = () => { $('ratings').value = ratedLines(s, SNARKS).join('\n'); };
+for (const id of RATINGS) {
+  const [label, colour, face] = RATING_FACES[id], b = document.createElement('button');
+  b.dataset.rating = id; b.title = label; b.setAttribute('aria-label', label);
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="#2b2b33"><circle cx="12" cy="12" r="11" fill="${colour}"/>${face}</svg>`;
+  press(b, 'rate', () => { if (s.line) rate(s, s.line.text, id); showRatings(); });
+  $('rate').append(b);
+}
+press($('copyRatings'), 'copy', () => { $('ratings').select(); document.execCommand('copy'); });
+press($('clearRatings'), 'clear', () => { s.ratings = {}; showRatings(); });
+showRatings();
 press($('blindfold'), 'blindfold', () => {
   s.blindfold = !s.blindfold;
   delete s.detected;

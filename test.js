@@ -73,3 +73,14 @@ const alone = {used: []}, said = new Set();
 for (let i = 0; i < 100; i++) said.add(P.pickSnark(alone, all, null, at(10)).text);
 assert.equal(said.size, 100);
 console.log('no-detection tests pass');
+
+const rated = {}, [one, two, three] = all;
+P.rate(rated, one.text, 'bad'); P.rate(rated, two.text, 'good'); P.rate(rated, three.text, 'neutral'); P.rate(rated, 'Zzz', 'good');
+const lines = P.ratedLines(rated, all);
+assert.deepEqual(lines.map(l => l.split(' | ')[0]), ['good', 'good', 'neutral', 'bad']);
+assert.equal(lines[3], `bad | ${one.app} | ${one.emotion} | ${one.eyes || '-'} | ${one.text}`);
+assert.equal(lines[1], 'good | reaction | - | - | Zzz');
+P.rate(rated, one.text, 'good'); assert.equal(rated.ratings[one.text], 'good');
+P.rate(rated, one.text, 'good'); assert(!(one.text in rated.ratings));
+assert.deepEqual(P.ratedLines({}, all), []);
+console.log('rating tests pass');

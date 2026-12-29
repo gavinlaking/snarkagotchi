@@ -6,7 +6,8 @@
   <h1 id="name"></h1>
   <div class="screen">
     <p id="bubble">Hello. I have opinions.</p>
-    <svg id="pet" viewBox="0 0 120 120" role="img" aria-label="Your pet"></svg>
+    <div class="stage"><svg id="pet" viewBox="0 0 120 120" role="img" aria-label="Your pet"></svg>
+      <div id="rate" role="group" aria-label="Rate this snark"></div></div>
     <p id="mood"></p>
     <div class="meters"><label>Tummy<meter id="tummy" min="0" max="1" low="0.25" high="0.5" optimum="1"></meter></label>
       <label>Attention<meter id="attention" min="0" max="1" low="0.25" high="0.5" optimum="1"></meter></label></div>
@@ -29,6 +30,9 @@
 <label>Shortest <input type="number" id="settleMin" min="1" max="600"></label>
 <label>Longest <input type="number" id="settleMax" min="1" max="600"></label>
 </fieldset>
+<p class="hint">Rated snarks: rating, app, emotion, eyes, line. Never any window titles.</p>
+<textarea id="ratings" rows="6" readonly aria-label="Rated snarks" placeholder="Use the faces beside your pet."></textarea>
+<button id="copyRatings">Copy ratings</button> <button id="clearRatings">Clear ratings</button>
 <p class="hint">Window list</p>
 <label><input type="checkbox" id="record"> Record</label>
 <label><input type="checkbox" id="titles"> Include titles</label>
