@@ -8,7 +8,7 @@ for (const app of apps) for (const mood of emotions) {
   assert(all.some(x => x.app === app && x.emotion === mood), app + ' ' + mood);
   for (let i = 0; i < 20; i++) assert.equal(P.pickSnark(q, all, mood, t).emotion, mood);
 }
-assert.equal(P.pickSnark(s, all, null, t).app, 'slack');
+assert.equal(P.pickSnark(s, all, null, t, Math.random, 0).app, 'slack');
 assert.equal(P.currentApp(s, t + 21 * 60e3), 'general');
 assert.equal(P.moodFor({fed: t - 3 * 3600e3, seen: t}, t), 'hungry');
 console.log('tests pass');
@@ -55,3 +55,14 @@ assert.deepEqual([...idles('smug')].sort(), ['blink', 'long', 'side', 'wink']);
 assert(!idles('sulky').has('wink'));
 assert.equal(P.nextBlink(() => 0), 3e3);
 console.log('eye tests pass');
+
+const at = h => new Date(2026, 0, 5, h).getTime();
+const banter = (h, need = null) => Array.from({length: 300}, () => P.pickSnark({used: []}, all, need, at(h), Math.random, 1));
+assert(banter(12).every(x => x.app === 'office'));
+assert(banter(12).some(x => /lunch/i.test(x.text) && x.hours));
+for (let h = 0; h < 24; h++) for (const need of [null, ...emotions]) assert(banter(h, need).every(x => !x.hours || (h >= x.hours[0] && h < x.hours[1])));
+const mix = Array.from({length: 3000}, () => P.pickSnark({used: [], app: 'slack', appAt: t}, all, null, t).app);
+const share = mix.filter(a => a === 'office').length / mix.length;
+assert(share > 0.27 && share < 0.4, share);
+assert(mix.every(a => a === 'office' || a === 'slack'));
+console.log('office tests pass');

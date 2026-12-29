@@ -1749,5 +1749,573 @@ const SNARKS=[
   "app": "general",
   "emotion": "proud",
   "text": "I shall tell the other pets."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You're circling the mouse. Is it a ritual?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "That mouse wiggle was just to look busy.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Highlighting text as you read. Fidgeter.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You lost the cursor again. It's there. No, there."
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Stop shaking the mouse! It's seen enough!"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Clicking harder won't make it load faster.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Scroll down. Scroll up. What a journey.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Double-clicking a link. In this day and age.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You hovered over that for ages. Commit or walk away.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "You dragged it to the wrong place. We'll never see it again."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Your fingers and your brain need a meeting.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Backspace is your most-used key. I'd bet my life.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "A typo! In front of everyone! Delicious."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You type like the keyboard owes you money."
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Caps Lock! WHY ARE WE SHOUTING?"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "A whole sentence, spelt correctly. I'm welling up."
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Was that a typo, or a cry for help?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Undo. Undo. Undo. Just start again.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Autocorrect is carrying this whole operation.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "There are crumbs in that keyboard older than me.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Copy AND paste? The full creative process!",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You've gone quiet. Working, or hiding?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "If you stare any longer, it'll file a complaint."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Thinking, are we? Or buffering?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "No movement. I've started planning the funeral."
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've been still for ages. I get called cute.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Blink if you can hear me!",
+  "eyes": "blink"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "Gone for a wander without me, no doubt."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Come back. The cursor and I have run out of chat."
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Deep focus, or deep on your phone?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "That's not a personality, that's caffeine.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "When did you last drink water? Coffee isn't water.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Your mug is empty! This is how it starts!"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I run on pure spite. You run on beans.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Your tea's gone cold. So has this project."
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Fresh coffee! You're almost a person!"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Coffee number four. Bold plan for a heartbeat.",
+  "eyes": "long",
+  "hours": [
+   11,
+   18
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Everyone's vanished. Someone's put the kettle on.",
+  "eyes": "side",
+  "hours": [
+   9,
+   17
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "The biscuit tin is empty. Civilisation had a good run."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Make a brew. Carry me. Tell me I'm pretty."
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "One of us needs coffee. I've got no hands."
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "I checked the clock. It's laughing at us.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "Time has stopped. I've aged. You've aged more."
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Is it Friday? Don't answer that.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "How is it still morning?!",
+  "hours": [
+   9,
+   12
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "It's that bit of the afternoon where hope goes to die.",
+  "eyes": "roll",
+  "hours": [
+   14,
+   17
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "This afternoon has had three sequels.",
+  "hours": [
+   14,
+   18
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You've been 'wrapping up' for an hour.",
+  "eyes": "side",
+  "hours": [
+   16,
+   20
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You survived another day of pretending to know things.",
+  "eyes": "wink",
+  "hours": [
+   16,
+   20
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Still here? Even the cleaners feel sorry for you.",
+  "eyes": "long",
+  "hours": [
+   18,
+   24
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Early start? You'll be useless by two.",
+  "eyes": "wink",
+  "hours": [
+   6,
+   9
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "This day has been a week long."
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You've given today to everyone but me."
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Is it lunch yet? Check again. Now check again.",
+  "eyes": "side",
+  "hours": [
+   10,
+   12
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "It's nearly lunch! The only deadline you respect!",
+  "eyes": "wink",
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Lunch at your desk again. Tragic little picnic.",
+  "eyes": "long",
+  "hours": [
+   12,
+   14
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Somebody is microwaving fish! Evacuate!",
+  "hours": [
+   12,
+   14
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "That meal deal has seen things.",
+  "eyes": "roll",
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You'll be asleep by two. I've seen what you ate.",
+  "eyes": "wink",
+  "hours": [
+   12,
+   14
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "Second lunch is a real thing. I've just decided.",
+  "hours": [
+   13,
+   17
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "If lunch gets any later, I'm eating the mouse."
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "Someone labelled their yoghurt. That's a dare."
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "Your keyboard has crumbs. I have a spoon."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You said 'let's circle back'. Out loud. With your mouth.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Nobody read your update. I did. It was fine.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "'Happy to help.' Your face says otherwise.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Synergy. Leverage. Somebody unplug me.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "'Working from home.' That's one word for it.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You nod in meetings like you're listening. Masterful.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You didn't send the first draft. That's growth.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Someone said 'quick win'! Hide until spring!"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Your to-do list is fan fiction.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Someone else broke it! Oh, happy day!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Gossip! Pull up a chair. Leave nothing out.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You looked busy all morning. An artist at work.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You said no to a meeting. I've never fancied you more.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "One more 'gentle reminder' and I'm flipping this desk."
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Who turned the heating down? I want names.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Team-building? I'd rather be deleted.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I do nothing all day too. I'm just honest about it.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You pressed it and it worked! Pure fluke!"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You fixed it by turning it off and on. Genius."
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "They want 'a quick word'. Nobody survives a quick word!"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You laughed at their joke. It wasn't even funny.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You've got a work wife, a work husband, and me. Just me."
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "I heard you call the printer 'mate'."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Flirt with your deadline later. Look at me now."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "I'm the best-looking thing on this screen. Say it.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "Close your eyes. Call it strategic thinking.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "I'd kill for a nap. I'd at least maim."
  }
 ];

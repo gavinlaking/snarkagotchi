@@ -68,11 +68,12 @@ function say(text, mood, eyes) {
   draw();
 }
 const any = list => list[Math.floor(Math.random() * list.length)];
-function speak() {
+// Just after a switch, the line is always about the app you moved to.
+function speak(aboutApp = false) {
   if (s.asleepAt) return;
   const t = Date.now();
   if (t < s.clingyUntil) return say(any(EXTRA.clingy), 'alarmed');
-  const snark = pickSnark(s, SNARKS, moodFor(s, t), t);
+  const snark = pickSnark(s, SNARKS, moodFor(s, t), t, Math.random, aboutApp ? 0 : undefined);
   say(snark.text, snark.emotion, snark.eyes);
 }
 function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; }
@@ -84,7 +85,7 @@ function press(button, id, action) {
 for (const [id, label] of Object.entries(APPS)) {
   const b = document.createElement('button');
   b.textContent = label; b.dataset.app = id;
-  press(b, id, () => { s.seen = Date.now(); setApp(s, id, s.seen); speak(); });
+  press(b, id, () => { s.seen = Date.now(); setApp(s, id, s.seen); speak(true); });
   $('apps').append(b);
 }
 press($('feed'), 'feed', () => {
@@ -140,7 +141,7 @@ async function look() {
   const seen = await invoke('focused_app').catch(() => null);
   if (s.blindfold || s.asleepAt) return;
   observe(s, seen, Date.now());
-  if (settled(s, Date.now())) speak(); else draw();
+  if (settled(s, Date.now())) speak(true); else draw();
   if (!$('record').checked) return;
   const line = await invoke('debug_window', {titles: $('titles').checked}).catch(() => null);
   if (line && !seenLines.has(line)) { seenLines.add(line); showLog(); }

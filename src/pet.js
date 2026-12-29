@@ -47,16 +47,21 @@ function settled(s, now) {
   return true;
 }
 function currentApp(s, now) { return s.app && now - s.appAt < APP_HOLD ? s.app : 'general'; }
+// Banter that is not about any app. It turns up at random between the app lines.
+const OFFICE_CHANCE = 1 / 3;
+// Some lines only make sense at certain hours, such as the lunch ones.
+const inHours = (x, now) => { const h = new Date(now).getHours(); return !x.hours || (h >= x.hours[0] && h < x.hours[1]); };
 const AMBIENT = ['smug', 'bored', 'judgy', 'suspicious', 'alarmed', 'proud', 'delighted'];
 // Four dimensions: the app, the emotion, what has already been said, and what the
 // eyes do about it (the optional `eyes` on a line, a key of GESTURES).
 // With a need (hungry, sulky...) the line must match it. Otherwise any ambient
-// line for the app will do, and the face follows the line.
-function pickSnark(s, all, need, now, r = Math.random) {
-  const app = currentApp(s, now);
-  const pool = all.filter(x => need
-    ? x.emotion === need && (x.app === app || x.app === 'general')
-    : x.app === app && AMBIENT.includes(x.emotion));
+// line for the app will do, and the face follows the line. Pass office = 0 to
+// stick to the app.
+function pickSnark(s, all, need, now, r = Math.random, office = OFFICE_CHANCE) {
+  const app = currentApp(s, now), banter = r() < office;
+  const pool = all.filter(x => inHours(x, now) && (need
+    ? x.emotion === need && (banter ? x.app === 'office' : x.app === app || x.app === 'general')
+    : x.app === (banter ? 'office' : app) && AMBIENT.includes(x.emotion)));
   let fresh = pool.filter(x => !s.used.includes(x.text));
   if (!fresh.length) {
     s.used = s.used.filter(t => !pool.some(x => x.text === t));
