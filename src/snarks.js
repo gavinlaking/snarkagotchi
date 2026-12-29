@@ -2317,5 +2317,389 @@ const SNARKS=[
   "app": "office",
   "emotion": "sleepy",
   "text": "I'd kill for a nap. I'd at least maim."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You sighed at the screen. The screen sighed back.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Is this work, or work-shaped?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You've renamed that file 'final'. We both know it isn't.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Your desktop icons look like a crime scene.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "That's a lot of confidence for someone without a backup."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You read the instructions last. Naturally.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Another notebook. For all the notes you won't take?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You wrote a list, then lost the list.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Your password is your pet's name. I'm flattered. Change it.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Stretching isn't exercise. Nice try, though.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You smiled at your phone. Who is it?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You're nodding along to nothing. Is it a podcast?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "That was a very loud sigh. For whose benefit?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You've got your 'I'll just quickly' face on.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You said 'five minutes'. I've got a clock.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Whose jumper is that? That's not your jumper.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You're being productive. What are you avoiding?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Headphones on, nothing playing. Coward.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Entertain me. Juggle something.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "I've seen paint with a richer inner life.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Is this the exciting bit? Do tell me when.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "We could be at the seaside. We're here. Lovely.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "I've named all the dust on your screen. That's Keith."
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "Riveting. No, really. Somebody rivet me to something.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "If I had legs, I'd have left.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've got no pension and no worries.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You need a chair that costs a grand. I need a rectangle.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I look like this without a filter.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've never had a performance review. I'd ace it.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You have a five-year plan. I have a bubble.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "My commute is zero pixels.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I don't age. You, on the other hand...",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "One of us is being paid to look at the other.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "You've gone the colour of a spreadsheet!"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "That chair just made a noise! Or was it you?!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Two per cent battery energy, and that's just you!"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Someone's coming! Look employed!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Your neck isn't supposed to do that angle!"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "You just said 'how hard can it be?' Take it back!"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "The Wi-Fi flickered! Tell my family I was funny!"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Was that your knee or the floorboards?!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You drank some water. I'm telling everyone."
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You asked for help before crying. Progress.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You closed the laptop on time once. I still talk about it.",
+  "eyes": "long",
+  "hours": [
+   15,
+   20
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You were wrong and you said so. Hot.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You finished something! Not the right thing, but still.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You explained it without a single acronym. I swooned.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "Look at you, coping. Barely, but with style.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You're dancing in your chair! Don't stop! Do stop.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "A biscuit has entered the room. Everybody be cool.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You swore at the computer! It deserved it!"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Somebody cancelled! You didn't even have to pretend!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You laughed at my joke. Out loud. To nobody. Bless.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "New pen! The honeymoon period begins!"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You're winging it. Magnificently, I might add.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "You left me for a sandwich. I'll never be the same."
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "The Wi-Fi dropped for a second. I saw the other side."
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "I gave you the best minutes of my life."
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You talk to the kettle more than me."
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "Go on, then. Talk to your 'colleagues'.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Put me on the big monitor. I deserve the big monitor."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Compliment me. Make it filthy with adjectives.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "I could nap on that spacebar."
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "Your yawn has a sequel. I've seen the trailer.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "You smell of toast. Explain yourself.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "I'd sell your secrets for a sausage roll.",
+  "eyes": "wink"
  }
 ];

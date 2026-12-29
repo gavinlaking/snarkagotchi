@@ -58,12 +58,18 @@ assert.equal(P.nextBlink(() => 1), 20e3);
 console.log('eye tests pass');
 
 const at = h => new Date(2026, 0, 5, h).getTime();
-const banter = (h, need = null) => Array.from({length: 300}, () => P.pickSnark({used: []}, all, need, at(h), Math.random, 1));
+const banter = (h, need = null) => Array.from({length: 300}, () => P.pickSnark({used: [], app: 'slack', appAt: at(h)}, all, need, at(h), Math.random, 1));
 assert(banter(12).every(x => x.app === 'office'));
 assert(banter(12).some(x => /lunch/i.test(x.text) && x.hours));
 for (let h = 0; h < 24; h++) for (const need of [null, ...emotions]) assert(banter(h, need).every(x => !x.hours || (h >= x.hours[0] && h < x.hours[1])));
 const mix = Array.from({length: 3000}, () => P.pickSnark({used: [], app: 'slack', appAt: t}, all, null, t).app);
 const share = mix.filter(a => a === 'office').length / mix.length;
-assert(share > 0.27 && share < 0.4, share);
+assert(share > 0.44 && share < 0.56, share);
 assert(mix.every(a => a === 'office' || a === 'slack'));
 console.log('office tests pass');
+
+// Without Window Calls there is no app, but there is still plenty to say.
+const alone = {used: []}, said = new Set();
+for (let i = 0; i < 100; i++) said.add(P.pickSnark(alone, all, null, at(10)).text);
+assert.equal(said.size, 100);
+console.log('no-detection tests pass');
