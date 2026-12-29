@@ -1,11 +1,11 @@
 const APPS = {firefox:'Firefox',chrome:'Chrome',terminal:'Terminal',outlook:'Outlook',slack:'Slack',teams:'Teams',heroku_ci:'Heroku CI',github:'GitHub',clickup:'ClickUp',brave:'Brave',editor:'Editor',claude:'Claude',localhost:'Localhost',tinkering:'Tinkering',general:'Something else'};
 const dot = (x, r) => `<circle cx="${x}" cy="58" r="${r}"/>`, line = d => `<path d="${d}" fill="none" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>`;
-const EYES = {open: dot(46,5)+dot(74,5), wide: dot(46,8)+dot(74,8), shut: line('M39 58h14M67 58h14'),
+const EYES = {open: dot(46,5)+dot(74,5), shut: line('M39 58h14M67 58h14'),
   wink: dot(46,5) + line('M67 60q7-6 14 0'),
-  happy: line('M39 60q7-9 14 0M67 60q7-9 14 0'), side: dot(50,4)+dot(78,4)+line('M39 50h14M67 50h14')};
+  happy: line('M39 60q7-9 14 0M67 60q7-9 14 0')};
 // Eyes with whites, so you can see where they are looking.
-const gazing = (dx, dy) => [46, 74].map(x => `<circle cx="${x}" cy="58" r="10" fill="#fff" stroke="#2b2b33" stroke-width="2.5"/><circle cx="${x + dx}" cy="${58 + dy}" r="4.5"/>`).join('');
-Object.assign(EYES, {left: gazing(-4.5,0), upLeft: gazing(-3.2,-3.2), up: gazing(0,-4.5), upRight: gazing(3.2,-3.2), right: gazing(4.5,0), centre: gazing(0,0)});
+const gazing = (dx, dy) => [46, 74].map(x => `<circle cx="${x}" cy="58" r="10" fill="#fff"/><circle cx="${x + dx}" cy="${58 + dy}" r="4.5"/>`).join('');
+Object.assign(EYES, {wide: gazing(0,0), side: gazing(4.5,0), left: gazing(-4.5,0), upLeft: gazing(-3.2,-3.2), up: gazing(0,-4.5), upRight: gazing(3.2,-3.2), right: gazing(4.5,0), centre: gazing(0,0)});
 const MOUTH = {smile: line('M48 76q12 10 24 0'), frown: line('M48 82q12-10 24 0'), flat: line('M50 79h20'),
   smirk: line('M50 80q12 3 22-7'), o: '<ellipse cx="60" cy="80" rx="7" ry="9"/>'};
 const FACES = {smug:['happy','smirk'],bored:['shut','flat'],judgy:['side','flat'],delighted:['happy','smile'],sulky:['shut','frown'],hungry:['wide','o'],
