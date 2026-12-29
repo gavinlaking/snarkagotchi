@@ -46,7 +46,8 @@ function draw() {
   save();
 }
 // Only one gesture runs at a time. A new one replaces it, then idle blinking resumes.
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// These run even when the desktop has animations off: they are tiny swaps, not
+// movement. The bobbing is what stops (see style.css).
 let eyeTimer;
 function gesture(name, wait) {
   clearTimeout(eyeTimer);
@@ -56,7 +57,7 @@ function gesture(name, wait) {
     drawPet();
     if (next) eyeTimer = setTimeout(step, next[1], rest); else idle();
   };
-  eyeTimer = setTimeout(() => still.matches || s.asleepAt ? idle() : step(GESTURES[name || idleGesture(moodNow())]), wait);
+  eyeTimer = setTimeout(() => s.asleepAt ? idle() : step(GESTURES[name || idleGesture(moodNow())]), wait);
 }
 function idle() { gesture(null, nextBlink()); }
 let spokeAt = Date.now();

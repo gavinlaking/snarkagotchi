@@ -88,7 +88,7 @@ function idleGesture(mood, r = Math.random) {
   if (n < 0.25 && WINKERS.includes(mood)) return 'wink';
   return 'blink';
 }
-const nextBlink = (r = Math.random) => 3e3 + r() * 4e3;
+const nextBlink = (r = Math.random) => 3e3 + r() * 17e3; // 3 to 20 seconds
 // Counts every press, all time and for today.
 function count(s, button, now) {
   const day = new Date(now).toDateString();

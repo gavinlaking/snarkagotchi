@@ -54,6 +54,7 @@ const idles = mood => new Set([...Array(100).keys()].map(i => P.idleGesture(mood
 assert.deepEqual([...idles('smug')].sort(), ['blink', 'long', 'side', 'wink']);
 assert(!idles('sulky').has('wink'));
 assert.equal(P.nextBlink(() => 0), 3e3);
+assert.equal(P.nextBlink(() => 1), 20e3);
 console.log('eye tests pass');
 
 const at = h => new Date(2026, 0, 5, h).getTime();
