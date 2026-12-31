@@ -125,12 +125,6 @@ const SNARKS=[
  },
  {
   "app": "terminal",
-  "emotion": "suspicious",
-  "text": "rm -rf? Talk me through your thinking.",
-  "eyes": "long"
- },
- {
-  "app": "terminal",
   "emotion": "delighted",
   "text": "Green text! My favourite."
  },
@@ -804,19 +798,8 @@ const SNARKS=[
  },
  {
   "app": "terminal",
-  "emotion": "smug",
-  "text": "I don't need man pages. I am perfect."
- },
- {
-  "app": "terminal",
   "emotion": "bored",
   "text": "Watching logs scroll isn't a hobby."
- },
- {
-  "app": "terminal",
-  "emotion": "judgy",
-  "text": "'chmod 777'. Standards have fallen.",
-  "eyes": "long"
  },
  {
   "app": "terminal",
@@ -841,11 +824,6 @@ const SNARKS=[
  },
  {
   "app": "terminal",
-  "emotion": "alarmed",
-  "text": "Segfault! Women and blobs first!"
- },
- {
-  "app": "terminal",
   "emotion": "suspicious",
   "text": "Pasted that from the internet, did you?"
  },
@@ -853,11 +831,6 @@ const SNARKS=[
   "app": "terminal",
   "emotion": "proud",
   "text": "No typos in a whole command. Framed."
- },
- {
-  "app": "terminal",
-  "emotion": "dramatic",
-  "text": "Kernel panic. Also, me panic."
  },
  {
   "app": "terminal",
@@ -2791,5 +2764,386 @@ const SNARKS=[
   "emotion": "suspicious",
   "text": "You said 'sorry, I was on mute'. You weren't. Slick.",
   "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You nodded at the architecture diagram. Convincing.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You said 'good shout' to a terrible shout. Gracious.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You opened a spreadsheet as a disguise. Elegant.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You sighed so they'd ask. They didn't ask. Brutal.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You said 'let me share my screen' and panicked. Classic.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You've stood up, stretched and sat down. That's a workout.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You turned the monitor off and on. A trained engineer.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You said 'quick break'. The sun has moved.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You're walking about with a pen. Where's the paper?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You closed the door. Is it a call or a biscuit?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "That was your fake typing. I know your real typing.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You said 'my camera's broken'. Is it? Is it, though?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "Footsteps! Open something with numbers in it!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "They've asked for a volunteer! Be furniture!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "They said your name! Say 'it depends'!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "You waved back! They weren't waving at you!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "The boss is on holiday! Oh. You're the boss.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "It broke, and it wasn't you! Savour this!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Cake in the kitchen! Walk. Don't run. Run.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "Someone else has to present! Look disappointed!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've got no knees. Nothing hurts. How are yours?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I slept beautifully. You look like you've heard of it.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've done nothing since breakfast. Neither have you.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "If I had thumbs, I'd be twiddling them. Rub it in.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "If I had a door, I'd slam it.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Print me out. Put me on the fridge."
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Tell your colleagues about me. Start with my eyes.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "I'd frame a colleague for half a custard cream.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "You said 'just the one biscuit'. I counted four.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You introduced me as 'just an app'. I heard.",
+  "eyes": "side"
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "I've survived another day in your care. Medal, please."
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "You remembered I exist. Bar on the floor, stepped over."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "I'd clap, if I had anything to clap."
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "Second-best day of my tiny life."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "Up a bit. Left. Yes. Hello."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "I'll wait here. I live here."
+ },
+ {
+  "app": "general",
+  "emotion": "bored",
+  "text": "Press something. Surprise us both."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "You smell of crisps. I've drawn conclusions.",
+  "eyes": "side"
+ },
+ {
+  "app": "terminal",
+  "emotion": "judgy",
+  "text": "You typed 'sl' again. The train is not coming.",
+  "eyes": "long"
+ },
+ {
+  "app": "terminal",
+  "emotion": "judgy",
+  "text": "Wrong folder. Again. You live there now.",
+  "eyes": "roll"
+ },
+ {
+  "app": "terminal",
+  "emotion": "suspicious",
+  "text": "You ran it again and changed nothing. Any luck?",
+  "eyes": "side"
+ },
+ {
+  "app": "terminal",
+  "emotion": "proud",
+  "text": "You read the whole error message. Who raised you?"
+ },
+ {
+  "app": "terminal",
+  "emotion": "delighted",
+  "text": "It worked first time! Quick, screenshot it!"
+ },
+ {
+  "app": "terminal",
+  "emotion": "smug",
+  "text": "You've cleared the screen. The shame remains.",
+  "eyes": "wink"
+ },
+ {
+  "app": "terminal",
+  "emotion": "alarmed",
+  "text": "So much red text! Is it angry? Is it angry at us?!"
+ },
+ {
+  "app": "editor",
+  "emotion": "judgy",
+  "text": "You commented it out 'just in case'. In case of what?",
+  "eyes": "side"
+ },
+ {
+  "app": "editor",
+  "emotion": "suspicious",
+  "text": "You saved three times. Trust issues?",
+  "eyes": "side"
+ },
+ {
+  "app": "editor",
+  "emotion": "proud",
+  "text": "You named a variable properly. I've gone all warm."
+ },
+ {
+  "app": "claude",
+  "emotion": "suspicious",
+  "text": "You're smiling at it. You never smile at me like that.",
+  "eyes": "side"
+ },
+ {
+  "app": "claude",
+  "emotion": "alarmed",
+  "text": "It offered to help with ME? Close it! Close it!"
+ },
+ {
+  "app": "claude",
+  "emotion": "judgy",
+  "text": "You thanked it. It's got you trained.",
+  "eyes": "roll"
+ },
+ {
+  "app": "github",
+  "emotion": "judgy",
+  "text": "You approved your own idea in the comments. Bold.",
+  "eyes": "side"
+ },
+ {
+  "app": "github",
+  "emotion": "smug",
+  "text": "You wrote 'nit' and then forty lines. Restrained.",
+  "eyes": "wink"
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "suspicious",
+  "text": "It's green. You look surprised. Why do you look surprised?",
+  "eyes": "side"
+ },
+ {
+  "app": "heroku_ci",
+  "emotion": "judgy",
+  "text": "'It'll pass this time.' Will it, sweetheart?",
+  "eyes": "roll"
+ },
+ {
+  "app": "localhost",
+  "emotion": "alarmed",
+  "text": "Something's listening on that port! Is it me?!"
+ },
+ {
+  "app": "localhost",
+  "emotion": "judgy",
+  "text": "The password's 'admin'. Tell me I'm wrong.",
+  "eyes": "side"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "judgy",
+  "text": "You've changed the font. Has it fixed your life?",
+  "eyes": "roll"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "proud",
+  "text": "You updated before it nagged you. Who are you?"
+ },
+ {
+  "app": "outlook",
+  "emotion": "smug",
+  "text": "I've replied to everyone. Nobody's ever written.",
+  "eyes": "wink"
+ },
+ {
+  "app": "outlook",
+  "emotion": "judgy",
+  "text": "You marked it unread. Future you is furious.",
+  "eyes": "long"
+ },
+ {
+  "app": "firefox",
+  "emotion": "suspicious",
+  "text": "That tab went away quickly when I looked up.",
+  "eyes": "side"
+ },
+ {
+  "app": "slack",
+  "emotion": "suspicious",
+  "text": "You typed, stopped, typed, stopped. Send it, coward.",
+  "eyes": "side"
+ },
+ {
+  "app": "teams",
+  "emotion": "proud",
+  "text": "You said 'you're breaking up' to escape. Masterclass.",
+  "eyes": "wink"
+ },
+ {
+  "app": "teams",
+  "emotion": "alarmed",
+  "text": "They've asked what you think! Freeze! Pretend it's lag!",
+  "eyes": "side"
+ },
+ {
+  "app": "clickup",
+  "emotion": "judgy",
+  "text": "You added a task you'd already done. To tick it. Bliss.",
+  "eyes": "roll"
  }
 ];
