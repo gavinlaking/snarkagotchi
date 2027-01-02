@@ -2,6 +2,7 @@
 const APP_HOLD = 20 * 60e3;
 const SETTLE_MIN = 10e3, SETTLE_MAX = 60e3;
 const PAT_LIMIT = 5, PAT_WINDOW = 10 * 60e3, CLINGY_FOR = 10 * 60e3;
+const IDLE_LIMIT = 10 * 60e3, NAP_FOR = 5 * 60e3;
 const FEED_LIMIT = 3, FEED_WINDOW = 30 * 60e3, FEED_BAN = 30 * 60e3;
 function newName(r = Math.random) {
   const a = ['Bis','Mor','Pob','Nib','Wob','Fen','Gub','Tat','Mip','Sco'], b = ['cuit','ris','bin','bles','ble','wick','bins','ty','kin','ne'];
@@ -132,14 +133,22 @@ function ratedLines(s, all) {
     });
 }
 const snarkEvery = (s, now) => now < s.clingyUntil ? 30e3 : 2 * 60e3;
-function sleep(s, now) { s.asleepAt = now; }
+// Sleep lasts until you wake it. A nap ends by itself.
+function sleep(s, now) { s.asleepAt = now; delete s.napUntil; }
+// Left alone for a while, it naps, wakes, and naps again if still ignored. The
+// meters hold during each nap, so neglect arrives more slowly but still arrives.
+function napDue(s, now) { return !s.asleepAt && now - s.activeAt >= IDLE_LIMIT; }
+function nap(s, now) { sleep(s, now); s.napUntil = now + NAP_FOR; }
+function napOver(s, now) { return !!s.asleepAt && now >= s.napUntil; }
 // Time stands still while asleep, so every timer moves on by the length of the nap.
 function wake(s, now) {
   if (!s.asleepAt) return;
-  const nap = now - s.asleepAt, later = t => t + nap;
+  const slept = now - s.asleepAt, later = t => t + slept;
   for (const k of ['fed', 'seen', 'appAt', 'clingyUntil', 'feedBanUntil']) if (s[k]) s[k] = later(s[k]);
   for (const k of ['pats', 'feeds']) if (s[k]) s[k] = s[k].map(later);
   delete s.flash;
   delete s.asleepAt;
+  delete s.napUntil;
+  s.activeAt = now;
 }
-if (typeof module !== 'undefined') module.exports = { RATINGS, rate, ratedLines, GESTURES, idleGesture, nextBlink, setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };
+if (typeof module !== 'undefined') module.exports = { napDue, nap, napOver, RATINGS, rate, ratedLines, GESTURES, idleGesture, nextBlink, setSettle, settleRange, observe, settled, newName, moodFor, setApp, currentApp, pickSnark, count, pat, feed, canFeed, snarkEvery, sleep, wake };

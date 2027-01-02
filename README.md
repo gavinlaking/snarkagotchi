@@ -27,6 +27,12 @@ Without it, the pet uses general remarks and office banter. You can also tell it
 
 Window titles stay on your computer. The app uses them to recognise websites such as GitHub, and does not save them. **Blindfold** stops all detection.
 
+## Care
+
+- **Feed** fills Tummy, and **Pat** fills Attention.
+- **Sleep** pauses everything until you select **Wake**.
+- After 10 minutes without company, the pet naps for 5 minutes. The meters hold during the nap, so you can leave your desk for a while. If you continue to ignore it, they do run out in the end.
+
 ## Rate the snarks
 
 Select a face beside the pet: good, neutral or bad. Select it again to remove the rating. The app remembers your ratings.

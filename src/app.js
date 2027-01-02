@@ -14,7 +14,7 @@ const FACES = {smug:['happy','smirk'],bored:['shut','flat'],judgy:['side','flat'
 let saved; try { saved = JSON.parse(localStorage.getItem('pet')); } catch {}
 const now = Date.now();
 const s = saved || {name: newName(), style: 'blob', fed: now, used: []};
-if (!s.asleepAt) s.seen = now;
+if (!s.asleepAt) s.seen = s.activeAt = now;
 const $ = id => document.getElementById(id);
 const save = () => { try { localStorage.setItem('pet', JSON.stringify(s)); } catch {} };
 
@@ -33,7 +33,7 @@ function draw() {
   const left = (since, mins) => Math.max(0, 1 - ((s.asleepAt || t) - since) / (mins * 60e3));
   $('tummy').value = left(s.fed, 120);
   $('attention').value = left(s.seen, 60);
-  $('mood').textContent = asleep ? 'Asleep. Zzz.' : 'Feeling ' + mood;
+  $('mood').textContent = asleep ? s.napUntil ? 'Having a nap. Zzz.' : 'Asleep. Zzz.' : 'Feeling ' + mood;
   document.body.classList.toggle('asleep', asleep);
   for (const b of $('rate').children) {
     const on = !!s.line && s.ratings?.[s.line.text] === b.dataset.rating;
@@ -81,7 +81,9 @@ function speak(aboutApp = false) {
   const snark = pickSnark(s, SNARKS, moodFor(s, t), t, Math.random, aboutApp ? 0 : undefined);
   say(snark.text, snark.emotion, snark.eyes);
 }
-function touch(mood) { s.seen = Date.now(); s.flash = {mood, until: s.seen + 60e3}; }
+function react(mood) { s.flash = {mood, until: Date.now() + 60e3}; }
+// Anything you do in the window counts as company and puts off the next nap.
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { s.activeAt = Date.now(); }, true);
 // Every button goes through here, so every press is counted.
 function press(button, id, action) {
   button.onclick = () => { count(s, id, Date.now()); action(); draw(); };
@@ -96,16 +98,18 @@ for (const [id, label] of Object.entries(APPS)) {
 press($('feed'), 'feed', () => {
   const result = feed(s, Date.now());
   if (result === 'refused') return;
-  touch('delighted');
+  react('delighted');
   if (result === 'banned') say(any(EXTRA.banned), 'sulky'); else speak();
 });
 press($('pat'), 'pat', () => {
   const tooMuch = pat(s, Date.now());
-  touch(tooMuch ? 'alarmed' : 'proud');
+  s.seen = Date.now();
+  react(tooMuch ? 'alarmed' : 'proud');
   speak();
 });
 press($('sleep'), 'sleep', () => sleep(s, Date.now()));
-press($('wake'), 'wake', () => { wake(s, Date.now()); say(any(EXTRA.woke), 'sleepy'); });
+const wakeUp = () => { wake(s, Date.now()); say(any(EXTRA.woke), 'sleepy'); };
+press($('wake'), 'wake', wakeUp);
 press($('rename'), 'rename', () => { s.name = newName(); });
 for (const [id, body] of Object.entries(STYLES)) {
   const b = document.createElement('button');
@@ -180,6 +184,9 @@ if (!invoke) $('log').placeholder = 'Only works in the desktop app.';
 setInterval(look, 2e3);
 speak();
 setInterval(() => {
+  if (napOver(s, Date.now())) return wakeUp();
+  // Not while recording, because sleep stops the window list.
+  if (napDue(s, Date.now()) && !$('record').checked) { nap(s, Date.now()); return draw(); }
   if (!s.asleepAt && Date.now() - spokeAt >= snarkEvery(s, Date.now())) speak(); else draw();
 }, 5e3);
 draw();

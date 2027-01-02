@@ -84,3 +84,22 @@ P.rate(rated, one.text, 'good'); assert.equal(rated.ratings[one.text], 'good');
 P.rate(rated, one.text, 'good'); assert(!(one.text in rated.ratings));
 assert.deepEqual(P.ratedLines({}, all), []);
 console.log('rating tests pass');
+
+// Ignored from the start: 10 minutes awake, 5 asleep, over and over.
+const min = 60e3, z = {fed: t, seen: t, activeAt: t, used: []};
+assert(!P.napDue(z, t + 9 * min)); assert(P.napDue(z, t + 10 * min));
+P.nap(z, t + 10 * min);
+assert(!P.napDue(z, t + 12 * min)); assert(!P.napOver(z, t + 14 * min)); assert(P.napOver(z, t + 15 * min));
+P.wake(z, t + 15 * min);
+assert.equal(z.fed, t + 5 * min); assert.equal(z.seen, t + 5 * min);
+assert(!P.napDue(z, t + 24 * min)); assert(P.napDue(z, t + 25 * min));
+P.sleep(z, t + 25 * min); assert(!P.napOver(z, t + 500 * min));
+const slow = {fed: t, seen: t, activeAt: t, used: []};
+let hungryAt = 0;
+for (let m = 0; m < 600 && !hungryAt; m++) {
+  const at = t + m * min;
+  if (P.napOver(slow, at)) P.wake(slow, at); else if (P.napDue(slow, at)) P.nap(slow, at);
+  if (!slow.asleepAt && P.moodFor(slow, at) === 'hungry') hungryAt = m;
+}
+assert(hungryAt > 175 && hungryAt < 190, hungryAt);
+console.log('nap tests pass');
