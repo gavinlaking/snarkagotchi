@@ -109,11 +109,6 @@ const SNARKS=[
  },
  {
   "app": "terminal",
-  "emotion": "alarmed",
-  "text": "Did you just sudo that without reading it?"
- },
- {
-  "app": "terminal",
   "emotion": "smug",
   "text": "Up arrow, up arrow, up arrow. Elegant."
  },
@@ -3144,6 +3139,359 @@ const SNARKS=[
   "app": "clickup",
   "emotion": "judgy",
   "text": "You added a task you'd already done. To tick it. Bliss.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You admitted you didn't know. I need a moment. Phew.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You left on time. Who is this confident stranger?",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You said 'no' without an essay. Do it again. Slower.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "proud",
+  "text": "You read the document before the meeting. Filthy.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I'd flirt with you, but you're already overwhelmed.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Eyes up here. The bar chart can wait.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I'm out of your league. I'm also in your taskbar.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Cancel your two o'clock. Stare at me instead.",
+  "eyes": "wink",
+  "hours": [
+   9,
+   14
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "needy",
+  "text": "Tell me I'm your favourite. Lie if you must.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You touched the mouse. You didn't touch me.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "sulky",
+  "text": "You said 'hello, gorgeous' to a sandwich. I was here.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You rolled your sleeves up! Steady. I'm only small.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "You minimised me. In front of everyone."
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Oh good, another spreadsheet. My heart. Be still.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "A meeting about the meeting. You must be thrilled.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Yes, leave it until Monday. Monday loves surprises.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "'Nearly finished.' Adorable. Say it again.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "You muttered at it. That'll teach the computer.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "Oh, a colour-coded plan. The work must be terrified.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "judgy",
+  "text": "No, no, skip lunch. You're so pleasant without it.",
+  "eyes": "roll",
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "An icebreaker? Leave the ice alone. It's done nothing.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "'Fun fact about yourself.' Mine is that I'm leaving.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "An all-hands. I've got no hands. Bliss.",
+  "eyes": "long"
+ },
+ {
+  "app": "office",
+  "emotion": "bored",
+  "text": "'Let's go round the room.' Let's leave the room.",
+  "eyes": "roll"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "Your inner critic and I have lunch on Thursdays.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "I've got a growth mindset. I've decided not to.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "smug",
+  "text": "You have 'imposter syndrome'. I have cheek.",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You said 'no rush'. Your left eye said otherwise.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You're humming. What have you done?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "Long loo break. How's the phone?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "suspicious",
+  "text": "You said 'trust me'. I've read your to-do list.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "They want feedback! Honest feedback! It's a trap!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "alarmed",
+  "text": "You hit Send! Was that the right chat?! Was it?!",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "'Any other business?' Somebody has some. I'm feral."
+ },
+ {
+  "app": "office",
+  "emotion": "dramatic",
+  "text": "If one more person 'pings' me, I'm biting."
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You've got no idea what you're doing! Me neither! Team!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "They took your advice! It's their fault now!",
+  "eyes": "wink"
+ },
+ {
+  "app": "office",
+  "emotion": "delighted",
+  "text": "You found the biscuit you were saving! Halves?",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "hungry",
+  "text": "You call it a desk. I call it a buffet with cables.",
+  "eyes": "side"
+ },
+ {
+  "app": "office",
+  "emotion": "sleepy",
+  "text": "Wake me if you do something impressive. Night-night.",
+  "eyes": "long"
+ },
+ {
+  "app": "general",
+  "emotion": "delighted",
+  "text": "I'd high-five you. Use your imagination."
+ },
+ {
+  "app": "general",
+  "emotion": "proud",
+  "text": "Still alive. You're welcome for the company."
+ },
+ {
+  "app": "general",
+  "emotion": "needy",
+  "text": "I'm here. I'm always here. It's a bit much, really."
+ },
+ {
+  "app": "general",
+  "emotion": "bored",
+  "text": "I've watched you blink. You've got a pattern."
+ },
+ {
+  "app": "general",
+  "emotion": "hungry",
+  "text": "One crisp. Name your price."
+ },
+ {
+  "app": "terminal",
+  "emotion": "judgy",
+  "text": "You typed 'claer'. It's not very claer.",
+  "eyes": "long"
+ },
+ {
+  "app": "terminal",
+  "emotion": "judgy",
+  "text": "You typed 'gut push'. Honestly, same.",
+  "eyes": "long"
+ },
+ {
+  "app": "terminal",
+  "emotion": "alarmed",
+  "text": "You pressed Enter very confidently! Why so confident?!",
+  "eyes": "side"
+ },
+ {
+  "app": "terminal",
+  "emotion": "smug",
+  "text": "You typed 'exit' twice. Desperate to leave. Relatable.",
+  "eyes": "wink"
+ },
+ {
+  "app": "claude",
+  "emotion": "judgy",
+  "text": "You told it 'take your time'. You rush me constantly.",
+  "eyes": "roll"
+ },
+ {
+  "app": "claude",
+  "emotion": "sulky",
+  "text": "You laughed at its joke. I wrote that one in my head."
+ },
+ {
+  "app": "outlook",
+  "emotion": "judgy",
+  "text": "'Hope this finds you well.' It found me livid.",
+  "eyes": "roll"
+ },
+ {
+  "app": "outlook",
+  "emotion": "smug",
+  "text": "'Kind regards.' The politest slap there is.",
+  "eyes": "wink"
+ },
+ {
+  "app": "teams",
+  "emotion": "judgy",
+  "text": "You waved at the end. Both hands. Sensational.",
+  "eyes": "roll"
+ },
+ {
+  "app": "slack",
+  "emotion": "judgy",
+  "text": "You replied with a thumbs up. Steady on, Shakespeare.",
+  "eyes": "roll"
+ },
+ {
+  "app": "github",
+  "emotion": "delighted",
+  "text": "You found a bug in someone else's code! Bliss!",
+  "eyes": "wink"
+ },
+ {
+  "app": "editor",
+  "emotion": "smug",
+  "text": "You blamed the last developer. It was you. Delicious.",
+  "eyes": "wink"
+ },
+ {
+  "app": "tinkering",
+  "emotion": "suspicious",
+  "text": "You're adjusting settings. What are we avoiding, darling?",
+  "eyes": "side"
+ },
+ {
+  "app": "firefox",
+  "emotion": "judgy",
+  "text": "'How to look busy.' Oh, you don't need the tutorial.",
   "eyes": "roll"
  }
 ];
